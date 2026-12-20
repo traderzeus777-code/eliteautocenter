@@ -107,15 +107,19 @@ h1{font-size:clamp(34px,4.5vw,58px)}.lead p{max-width:36ch;font-size:17px;margin
 .bay .say>p{margin-top:12px;font-size:17px}
 .bay ul{list-style:none;margin:18px 0 0;padding:0}.bay li{padding:9px 0;border-top:1px solid #ffffff33}
 .bay .go{margin-top:20px}.bay .go[aria-pressed=true]{background:#fff}
-.bay .after{clip-path:inset(0 0 0 var(--cut,50%))}
-.bay .knob{position:absolute;z-index:3;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;pointer-events:none}
-.bay .knob::after{content:"↔";position:absolute;top:34%;left:-24px;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:20px}
+.bay .after{position:absolute;inset:0;overflow:hidden}.bay .after,.bay .after img,.bay .knob{will-change:transform;backface-visibility:hidden}.cmp{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}.cmp img{-webkit-user-drag:none;pointer-events:none}
+.bay .knob{position:absolute;z-index:3;inset:0;border-left:2px solid #fff;pointer-events:none}
+.bay .knob::after{content:"↔";position:absolute;top:34%;left:-27px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:20px}
 .bay .ba{position:absolute;z-index:3;top:20px;padding:5px 12px;border-radius:3px;background:#0b0b0cd9;font-size:14px;font-weight:600;pointer-events:none}.ba.b{left:max(5vw,16px)}.ba.a{right:max(5vw,16px)}.bay.r .ba.a{right:16%}
-.bay .shot input{position:absolute;z-index:4;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.bay .shot input{position:absolute;left:0;bottom:0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
 .bay .shot:focus-within .knob::after{outline:3px solid var(--gold);outline-offset:3px}
 #pull{display:block;width:100%;height:44px;margin-top:8px;accent-color:var(--gold);background:none;padding:0}
 #whl label{margin-top:16px;display:block;font-weight:600}
 @media(max-width:860px){.bay,.bay.r{display:block;min-height:0}.bay .shot,.bay.r .shot{position:relative;inset:auto;width:100%;aspect-ratio:4/3}.bay .shot::after,.bay.r .shot::after{background:linear-gradient(transparent 80%,#0b0b0c)}.bay .say,.bay.r .say{margin:0;padding:8px 16px 36px;width:auto}.bay h3{font-size:30px}.bay .ba{top:12px}.bay.r .ba.a{right:16px}}
+@keyframes drift{from{transform:scale(1.12) translateY(2.5%)}to{transform:none}}
+@supports (animation-timeline:view()){.bay .shot:not(.cmp)>img,.bay .shot>canvas{animation:drift linear both;animation-timeline:view();animation-range:entry 0% cover 48%}}
+.wait{opacity:0;transform:translateY(26px)}.wait.l{transform:translateX(-34px)}.wait.rr{transform:translateX(34px)}
+.in-view{opacity:1;transform:none;transition:opacity .7s var(--d,0s) cubic-bezier(.2,.7,.2,1),transform .8s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
 </style>
 <section id="services">
 <div class="head"><div class="in"><h2>Every service, up close</h2><p>Nine stations in one shop. Look at the parts and the finish, then add what your car needs.</p><div id="jump" role="navigation" aria-label="Jump to a service"></div></div></div>
@@ -234,9 +238,22 @@ const BAY=[
 ['pms','The parts that keep it healthy','Filters, battery, plugs and brakes, checked on schedule.',['Oil, oil filter and air filter','Battery and spark plugs','Brake discs, pads and fluids'],['pms.jpg'],'r']];
 const key=k=>k==='tint'?'ppf':k,nm=k=>k==='ppf'?'Paint protection film':k==='tint'?'Window tint':k==='pms'?'Preventive maintenance':S.find(s=>s[0]===k)[1].replace('&','&amp;');
 $('#jump').innerHTML=BAY.map(b=>`<a href="#${b[0]}">${nm(b[0])}</a>`).join('');
-$('#bays').innerHTML=BAY.map(([k,t,p,li,im,side])=>`<article class="bay ${side}" id="${k}"><div class="shot">${im[0]==='seq'?'<img src="w11.jpg" alt="Wheel assembly floating apart from the car: brake disc, caliper, gold rim and tire" width="1280" height="720"><canvas width="1280" height="720" hidden></canvas>':im[1]?`<img src="${im[0]}" alt="${nm(k)}: ${im[2]}" width="1440" height="810" loading="lazy"><img class="after" src="${im[1]}" alt="${nm(k)}: ${im[3]}" width="1440" height="810" loading="lazy"><span class="knob"></span><span class="ba b">${im[2]}</span><span class="ba a">${im[3]}</span><input type="range" min="0" max="100" value="50" id="cmp-${k}" aria-label="Compare ${im[2]} and ${im[3]}">`:`<img src="${im[0]}" alt="${nm(k)} shown on the 3D car" width="1440" height="810" loading="lazy">`}</div>
+$('#bays').innerHTML=BAY.map(([k,t,p,li,im,side])=>`<article class="bay ${side}" id="${k}"><div class="shot${im[1]?' cmp':''}">${im[0]==='seq'?'<img src="w11.jpg" alt="Wheel assembly floating apart from the car: brake disc, caliper, gold rim and tire" width="1280" height="720"><canvas width="1280" height="720" hidden></canvas>':im[1]?`<img src="${im[0]}" alt="${nm(k)}: ${im[2]}" width="1440" height="810" loading="lazy"><div class="after"><img src="${im[1]}" alt="${nm(k)}: ${im[3]}" width="1440" height="810" loading="lazy" decoding="async"></div><span class="knob"></span><span class="ba b">${im[2]}</span><span class="ba a">${im[3]}</span><input type="range" min="0" max="100" value="50" id="cmp-${k}" aria-label="Compare ${im[2]} and ${im[3]}">`:`<img src="${im[0]}" alt="${nm(k)} shown on the 3D car" width="1440" height="810" loading="lazy">`}</div>
 <div class="say"><h3>${nm(k)}</h3><p><b>${t}.</b> ${p}</p>${k==='whl'?'<label for="pull">Slide to pull the wheel apart</label><input type="range" id="pull" min="0" max="11" step="any" value="11">':''}<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="go" data-k="${key(k)}"></button></div></article>`).join('');
-$('#bays').oninput=e=>{if(e.target.id?.startsWith('cmp-'))e.target.closest('.shot').style.setProperty('--cut',e.target.value+'%')};
+// Comparison: two layers slide in opposite directions, so the browser only moves them and never redraws the photos.
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.cmp').forEach(box=>{const after=box.querySelector('.after'),pic=after.firstElementChild,knob=box.querySelector('.knob'),inp=box.querySelector('input');
+ let now=50,goal=50,raf=0,down=false,used=false,rect,x0=0,live=false;
+ const put=v=>{after.style.transform=`translate3d(${v}%,0,0)`;pic.style.transform=`translate3d(${-v}%,0,0)`;knob.style.transform=`translate3d(${v}%,0,0)`};
+ const tick=()=>{now+=(goal-now)*.38;if(Math.abs(goal-now)<.04)now=goal;put(now);raf=now===goal?0:requestAnimationFrame(tick)};
+ const to=v=>{goal=Math.max(0,Math.min(100,v));inp.value=goal;raf||=requestAnimationFrame(tick)};
+ const at=e=>to((e.clientX-rect.left)/rect.width*100);put(50);
+ box.addEventListener('pointerdown',e=>{if(e.button)return;down=true;rect=box.getBoundingClientRect();x0=e.clientX;live=e.pointerType==='mouse';if(live){used=true;box.setPointerCapture(e.pointerId);at(e)}});
+ box.addEventListener('pointermove',e=>{if(!down)return;if(!live){if(Math.abs(e.clientX-x0)<4)return;live=used=true;box.setPointerCapture(e.pointerId)}at(e)});
+ box.addEventListener('pointerup',e=>{if(down&&!live){used=true;at(e)}down=false});box.addEventListener('pointercancel',()=>down=false);
+ inp.oninput=()=>{used=true;to(+inp.value)};
+ // A small nudge the first time it comes into view, to show that it slides.
+ if(!still)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();[[500,66],[1050,36],[1600,50]].forEach(([t,v])=>setTimeout(()=>used||to(v),t))},{threshold:.6}).observe(box)});
 $('#bays').onclick=e=>{const b=e.target.closest('button');if(b)flip(b.dataset.k)};
 // Wheel: twelve rendered frames, picked by the slider.
 {const box=$('#whl .shot'),cv=box.querySelector('canvas'),x=cv.getContext('2d'),fr=[];let ok=0,raf=0;
@@ -266,6 +283,14 @@ $('#f').onsubmit=e=>{e.preventDefault();const v=i=>$('#'+i).value.trim();
  $('#out').textContent=['Estimate request','Name: '+v('name'),'Mobile: '+v('tel'),'Car: '+v('car'),'Services: '+(on.map(k=>S.find(s=>s[0]===k)[1]).join(', ')||'Please advise'),v('date')&&'Preferred date: '+v('date'),v('msg')&&'Notes: '+v('msg')].filter(Boolean).join('\n');
  $('#out').hidden=$('#copy').hidden=false;$('#copy').textContent='Copy request'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').textContent);$('#copy').textContent='Copied'}catch{$('#copy').textContent='Select the text above to copy it'}};
+// Scroll reveals: text and cards ease in once. Anything already on screen is left alone.
+if(!still&&'IntersectionObserver'in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in-view');e.target.classList.remove('wait','l','rr');e.target.addEventListener('transitionend',()=>{e.target.classList.remove('in-view');e.target.style.removeProperty('--d')},{once:true})}),{rootMargin:'0px 0px -9% 0px'});
+ const add=(q,step=0,cls='')=>document.querySelectorAll(q).forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)return;const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i*step,.45)+'s');el.classList.add('wait');if(cls)el.classList.add(cls);io.observe(el)});
+ const wide=innerWidth>860;
+ add('#services h2,#shop h2,#builds h2,#visit h2,#estimate h2');
+ add('.bay:not(.r) .say>*',.07,wide?'l':'');add('.bay.r .say>*',.07,wide?'rr':'');
+ add('#shop figure,#sets article,#visit li',wide?.12:0);add('#f>label,#f>button.go:not([hidden])',.05)}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({on,paint,f:F.map(i=>$('#'+i).value)}));
 const start=d=>{if(Array.isArray(d?.on)){on=d.on.filter(k=>S.some(s=>s[0]===k));paint=d.paint||paint;d.f?.forEach((x,i)=>$('#'+F[i]).value=x)}show()};
