@@ -97,7 +97,7 @@ nav a{white-space:nowrap}@media(max-width:980px){nav a:not(.mark,.go){display:no
 </style>
 <div class="note"><p>Design concept for review. This is not the shop's official website.</p></div>
 <header id="top">
-<nav aria-label="Main"><a class="mark" href="#top"><img src="logo.png" alt="" width="60" height="44">Elite Autocenter</a><a href="#services">Services</a><a href="#shop">The shop</a><a href="#builds">Build ideas</a><a href="#visit">How it works</a><a class="go" href="#estimate">Get an estimate</a></nav>
+<nav aria-label="Main"><a class="mark" href="#top"><img src="logo.png" alt="" width="60" height="44">Elite Autocenter</a><a href="#services">Services</a><a href="#shop">The shop</a><a href="#builds">Build ideas</a><a href="#visit">How it works</a><a href="#find">Find us</a><a class="go" href="#estimate">Get an estimate</a></nav>
 <div class="lead"><h1>Step inside.<br>Build your car.</h1><p>You are on the Elite shop floor. Tap a service to see it on the car, then send your picks for an estimate.</p></div>
 <div id="stage" role="group" aria-label="3D sports car that changes with the services you pick">
 <div id="load"><span>Loading the 3D car</span><i><b></b></i></div>
@@ -237,7 +237,22 @@ footer .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}f
 <button type="button" id="copy" class="go w" hidden>Copy request</button>
 <p class="w" style="font-size:14px">In this concept the request is prepared for copying. The live site would send it straight to the shop.</p>
 </form></div></section>
-<footer><div class="in"><div><img src="logo.png" alt="" width="88" height="65" style="display:block;margin-bottom:12px"><b>Elite Autocenter</b>Premium auto service center</div><div><b>Address</b>Km 73 West Service Road, Brgy 201, Pasay, 1700 Metro Manila<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Elite+Autocenter+West+Service+Road+Pasay">Open in Google Maps</a></div><div><b>Call or email</b><a href="tel:+639317777771">0931 777 7771</a><br><a href="mailto:admin@elite-autocenter.com">admin@elite-autocenter.com</a></div><div><b>Opening hours</b>Monday to Saturday, 9:00 AM to 6:00 PM<br>Sunday closed</div></div><p class="in" style="font-size:13px;margin-top:28px;opacity:.75;display:block">3D car adapted from “Car Concept”, © 2024 Darmstadt Graphics Group GmbH, by Eric Chadwick, <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Logos, paint and parts changed.</p></footer>
+<style>
+#find{background:#1b1b1d}
+#find .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 56px;align-items:center}
+#find address{font-style:normal;margin-top:18px;font-size:18px}#find .in p{margin-top:12px}
+#find .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#find .alt{background:none;color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}#find .alt:hover{background:#ffffff1a}
+#map{position:relative;height:clamp(320px,36vw,460px);border-radius:6px;overflow:hidden;background:#2a2c2f;display:grid;place-items:center;text-align:center;padding:24px}
+#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#map img{width:130px;height:auto;margin:0 auto 14px;display:block}
+@media(max-width:860px){#find .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="find" class="band"><div class="in">
+<div><h2>Find the shop</h2><address>Km 73 W Service Rd, Brgy 201,<br>Pasay City, 1300 Metro Manila</address><p>Monday to Saturday, 9:00 AM to 6:00 PM<br>Sunday closed</p>
+<div class="acts"><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Elite+Autocenter&amp;destination_place_id=ChIJZazjl9zPlzMRzsclNi9MrRc" target="_blank" rel="noopener">Get directions</a><a class="go alt" href="https://waze.com/ul?ll=14.5090306,121.033306&amp;navigate=yes" target="_blank" rel="noopener">Open in Waze</a></div></div>
+<div id="map"><div><img src="logo.png" alt="" width="130" height="96"><b>Elite Autocenter, Pasay City</b><br><a style="color:inherit;display:inline-block;padding:10px" href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener">View on Google Maps</a></div></div>
+</div></section>
+<footer><div class="in"><div><img src="logo.png" alt="" width="88" height="65" style="display:block;margin-bottom:12px"><b>Elite Autocenter</b>Premium auto service center</div><div><b>Address</b>Km 73 W Service Rd, Brgy 201, Pasay City, 1300 Metro Manila<br><a href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener">Open in Google Maps</a></div><div><b>Call or email</b><a href="tel:+639317777771">0931 777 7771</a><br><a href="mailto:admin@elite-autocenter.com">admin@elite-autocenter.com</a></div><div><b>Opening hours</b>Monday to Saturday, 9:00 AM to 6:00 PM<br>Sunday closed</div></div><p class="in" style="font-size:13px;margin-top:28px;opacity:.75;display:block">3D car adapted from “Car Concept”, © 2024 Darmstadt Graphics Group GmbH, by Eric Chadwick, <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Logos, paint and parts changed.</p></footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script>
@@ -325,7 +340,7 @@ if(!still&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in-view');e.target.classList.remove('wait','l','rr');e.target.addEventListener('transitionend',()=>{e.target.classList.remove('in-view');e.target.style.removeProperty('--d')},{once:true})}),{rootMargin:'0px 0px -9% 0px'});
  const add=(q,step=0,cls='')=>document.querySelectorAll(q).forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)return;const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i*step,.45)+'s');el.classList.add('wait');if(cls)el.classList.add(cls);io.observe(el)});
  const wide=innerWidth>860;
- add('#services h2,#shop h2,#builds h2,#visit h2,#estimate h2');
+ add('#find h2,#services h2,#shop h2,#builds h2,#visit h2,#estimate h2');
  add('.bay:not(.r) .say>*',.07,wide?'l':'');add('.bay.r .say>*',.07,wide?'rr':'');
  add('#shop figure,#sets article,#visit li',wide?.12:0);add('#f>label,#f>button.go:not([hidden])',.05)}
 const hot=window.claude?.hot;
@@ -341,6 +356,8 @@ async function boot(){try{
  if(still||hot?.data)c.set(on,paint,'hero',true);else{c.set([],paint,'sus',true);moved=false;window.opened.then(()=>setTimeout(()=>{if(!moved)c.set(on,paint,'hero')},450))}car3=c;$('#stage').classList.toggle('tags',on.includes('pms'));$('#stage').classList.add('live');
  $('#turn').onclick=e=>{const b=e.target.closest('button');if(b)c.turn(b.nextElementSibling?-.7:.7)};
 }catch(e){console.error(e);$('#load').textContent='The 3D view could not load here. You can still pick services below.'}}
+// The live Google map loads only on the real site and only when someone scrolls near it. Framed previews keep the link card.
+if(self===top)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();$('#map').insertAdjacentHTML('beforeend','<iframe title="Map to Elite Autocenter" src="https://www.google.com/maps?cid=1706103599498905550&hl=en&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')},{rootMargin:'500px'}).observe($('#map'));
 show();moved=false;boot();hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
