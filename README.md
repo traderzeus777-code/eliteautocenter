@@ -20,7 +20,7 @@ Opening `index.html` by double-clicking will not load the 3D car. It needs a loc
 | `car.json` | The 3D car model |
 | `poster.jpg` | Still image shown while the 3D loads |
 | `ppf`, `tin*`, `det*`, `sus`, `cf`, `perf`, `mod`, `cus`, `pms` (.jpg) | Close-up service images |
-| `w00.jpg` to `w11.jpg` | Wheel pull-apart frames |
+| `*.mp4` with matching `*-0.jpg` | Short service films and their first frames |
 | `build*.jpg`, `shop*.jpg`, `logo.png`, `icon.png` | Images |
 
 ## Before the official launch

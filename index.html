@@ -53,6 +53,7 @@ h1{font-size:clamp(34px,4.5vw,58px)}.lead p{max-width:36ch;font-size:17px;margin
 .tag::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #0b0b0c,0 0 0 5px var(--gold)}
 .tag::after{content:"";position:absolute;width:42px;height:1.5px;background:#fff;transform-origin:0 0;transform:translate(6px,-8px) rotate(-38deg)}
 .tags .tag{opacity:1}
+nav a{white-space:nowrap}@media(max-width:980px){nav a:not(.mark,.go){display:none}}
 @media(max-width:760px){nav a:not(.mark,.go){display:none}nav{gap:8px}nav .mark{font-size:17px;gap:9px}nav .mark img{width:50px;height:37px}nav .go{padding:8px 14px}
 .lead{position:static;background:#0b0b0c;padding:10px 16px 0}.lead p{max-width:none;margin-top:10px}#stage{margin-top:0;height:86vw;min-height:310px;max-height:520px}#stage::after{background:linear-gradient(#0b0b0c,transparent 16%)}#turn span{display:none}.tag{font-size:13px}.tag span{left:20px;top:-38px;padding:2px 7px}.tag::after{width:26px}.tag:nth-last-of-type(1) span{top:16px;left:10px}.tag:nth-last-of-type(1)::after{display:none}.tag:nth-last-of-type(4) span{left:auto;right:20px}.tag:nth-last-of-type(4)::after{transform:translate(-6px,-8px) rotate(218deg)}#turn{bottom:10px}}
 </style>
@@ -98,7 +99,7 @@ h1{font-size:clamp(34px,4.5vw,58px)}.lead p{max-width:36ch;font-size:17px;margin
 #jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;background:#232325;color:#fff;text-decoration:none;font-weight:560}#jump a:hover{background:#343437}
 .bay{position:relative;min-height:max(41vw,540px);display:flex;align-items:center;overflow:hidden;border-top:1px solid #ffffff1f;scroll-margin-top:0}
 .bay .shot{position:absolute;top:0;bottom:0;right:0;width:73%}.bay.r .shot{right:auto;left:0}
-.bay .shot img,.bay .shot canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bay .shot video{transition:opacity .6s}.bay .shot img,.bay .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .bay .shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0b0c 0,#0b0b0c80 9%,transparent 20%)}
 .bay.r .shot::after{background:linear-gradient(270deg,#0b0b0c 0,#0b0b0c80 9%,transparent 20%)}
 .bay .say{position:relative;z-index:2;width:min(380px,29%);margin:32px 0 32px max(3.4vw,16px)}
@@ -113,11 +114,7 @@ h1{font-size:clamp(34px,4.5vw,58px)}.lead p{max-width:36ch;font-size:17px;margin
 .bay .ba{position:absolute;z-index:3;top:20px;padding:5px 12px;border-radius:3px;background:#0b0b0cd9;font-size:14px;font-weight:600;pointer-events:none}.ba.b{left:max(5vw,16px)}.ba.a{right:max(5vw,16px)}.bay.r .ba.a{right:16%}
 .bay .shot input{position:absolute;left:0;bottom:0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
 .bay .shot:focus-within .knob::after{outline:3px solid var(--gold);outline-offset:3px}
-#pull{display:block;width:100%;height:44px;margin-top:8px;accent-color:var(--gold);background:none;padding:0}
-#whl label{margin-top:16px;display:block;font-weight:600}
 @media(max-width:860px){.bay,.bay.r{display:block;min-height:0}.bay .shot,.bay.r .shot{position:relative;inset:auto;width:100%;aspect-ratio:4/3}.bay .shot::after,.bay.r .shot::after{background:linear-gradient(transparent 80%,#0b0b0c)}.bay .say,.bay.r .say{margin:0;padding:8px 16px 36px;width:auto}.bay h3{font-size:30px}.bay .ba{top:12px}.bay.r .ba.a{right:16px}}
-@keyframes drift{from{transform:scale(1.12) translateY(2.5%)}to{transform:none}}
-@supports (animation-timeline:view()){.bay .shot:not(.cmp)>img,.bay .shot>canvas{animation:drift linear both;animation-timeline:view();animation-range:entry 0% cover 48%}}
 .wait{opacity:0;transform:translateY(26px)}.wait.l{transform:translateX(-34px)}.wait.rr{transform:translateX(34px)}
 .in-view{opacity:1;transform:none;transition:opacity .7s var(--d,0s) cubic-bezier(.2,.7,.2,1),transform .8s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
 </style>
@@ -222,14 +219,14 @@ const P=[['Candy red','#a30f22'],['Pearl white','#d8dadb'],['Silver','#8d9296'],
 const B=[['Daily driver','Protection first, so the car stays easy to live with.',['pms','ppf','det'],'#d8dadb'],
 ['Street build','A sharper stance and finish without touching the engine.',['det','ppf','whl','sus','cf'],'#123f8c'],
 ['Full build','Every upgrade working together, from brakes to bodywork.',['ppf','det','cf','mod','whl','perf','cus','sus'],'#14171a']];
-let car3=null,on=['det','ppf','whl'],paint=P[0][1];
+let moved=false,car3=null,on=['det','ppf','whl'],paint=P[0][1];
 $('#dock').innerHTML=S.map(s=>`<button type="button" data-k="${s[0]}">${s[1].replace('&','&amp;')}</button>`).join('')+'<button type="button" id="reset">Back to stock</button>';
 $('#paint').insertAdjacentHTML('beforeend',P.map(p=>`<button type="button" data-c="${p[1]}" aria-label="${p[0]}" style="--c:${p[1]}"><i></i></button>`).join(''));
 const BAY=[
 ['ppf','A clear shield you can barely see','Film is laid over the painted panels that take the most hits, then trimmed and sealed at the edges.',['Guards against stone chips and light scratches','Covers high-impact panels or the whole body','Can be removed and replaced later'],['ppf.jpg'],'r'],
 ['tint','Cooler, darker, more private','Drag across the car to compare clear glass with dark tint.',['Cuts glare and cabin heat','Keeps the interior out of sight','Shades to suit your car and local rules'],['tin0.jpg','tin1.jpg','Clear glass','Tinted'],'r'],
 ['det','From tired paint to wet-look gloss','Drag across the hood. One side is dull and dusty, the other is corrected and coated.',['Deep clean before any polishing','Machine correction brings back the shine','Coating helps water bead and roll off'],['det0.jpg','det1.jpg','Before','Coated'],'r'],
-['whl','Every layer of the wheel, matched','Tire, rim, caliper and disc have to work as one set.',['Wheel size and offset checked for your model','Tires mounted and balanced','Brake discs, calipers and hardware'],['seq'],''],
+['whl','Every layer of the wheel, matched','Tire, rim, caliper and disc have to work as one set.',['Wheel size and offset checked for your model','Tires mounted and balanced','Brake discs, calipers and hardware'],['whl.jpg'],''],
 ['sus','The stance starts here','Coilovers set how low the car sits and how it handles the road.',['Coilovers, springs and dampers','Arms, bushings and ball joints','Ride height set for comfort or control'],['sus.jpg'],''],
 ['cf','Lighter panels, real weave','Roof, hood panel, mirrors and side blades, swapped for carbon fiber.',['Test-fitted before final install','Gloss or matte finish','Mix with your factory paint'],['cf.jpg'],''],
 ['perf','Sound and power, planned together','A full titanium-look exhaust, from the muffler to four burnt-blue tips.',['Exhaust and intake upgrades','Brake upgrades to match the power','Parts chosen as one package'],['perf.jpg'],'r'],
@@ -238,8 +235,8 @@ const BAY=[
 ['pms','The parts that keep it healthy','Filters, battery, plugs and brakes, checked on schedule.',['Oil, oil filter and air filter','Battery and spark plugs','Brake discs, pads and fluids'],['pms.jpg'],'r']];
 const key=k=>k==='tint'?'ppf':k,nm=k=>k==='ppf'?'Paint protection film':k==='tint'?'Window tint':k==='pms'?'Preventive maintenance':S.find(s=>s[0]===k)[1].replace('&','&amp;');
 $('#jump').innerHTML=BAY.map(b=>`<a href="#${b[0]}">${nm(b[0])}</a>`).join('');
-$('#bays').innerHTML=BAY.map(([k,t,p,li,im,side])=>`<article class="bay ${side}" id="${k}"><div class="shot${im[1]?' cmp':''}">${im[0]==='seq'?'<img src="w11.jpg" alt="Wheel assembly floating apart from the car: brake disc, caliper, gold rim and tire" width="1280" height="720"><canvas width="1280" height="720" hidden></canvas>':im[1]?`<img src="${im[0]}" alt="${nm(k)}: ${im[2]}" width="1440" height="810" loading="lazy"><div class="after"><img src="${im[1]}" alt="${nm(k)}: ${im[3]}" width="1440" height="810" loading="lazy" decoding="async"></div><span class="knob"></span><span class="ba b">${im[2]}</span><span class="ba a">${im[3]}</span><input type="range" min="0" max="100" value="50" id="cmp-${k}" aria-label="Compare ${im[2]} and ${im[3]}">`:`<img src="${im[0]}" alt="${nm(k)} shown on the 3D car" width="1440" height="810" loading="lazy">`}</div>
-<div class="say"><h3>${nm(k)}</h3><p><b>${t}.</b> ${p}</p>${k==='whl'?'<label for="pull">Slide to pull the wheel apart</label><input type="range" id="pull" min="0" max="11" step="any" value="11">':''}<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="go" data-k="${key(k)}"></button></div></article>`).join('');
+$('#bays').innerHTML=BAY.map(([k,t,p,li,im,side])=>`<article class="bay ${side}" id="${k}"><div class="shot${im[1]?' cmp':''}">${im[1]?`<img src="${im[0]}" alt="${nm(k)}: ${im[2]}" width="1440" height="810" loading="lazy"><div class="after"><img src="${im[1]}" alt="${nm(k)}: ${im[3]}" width="1440" height="810" loading="lazy" decoding="async"></div><span class="knob"></span><span class="ba b">${im[2]}</span><span class="ba a">${im[3]}</span><input type="range" min="0" max="100" value="50" id="cmp-${k}" aria-label="Compare ${im[2]} and ${im[3]}">`:`<img src="${im[0]}" alt="${nm(k)} shown on the 3D car" width="1440" height="810" loading="lazy"><video muted playsinline preload="none" width="960" height="540" data-v="${k}" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>`}</div>
+<div class="say"><h3>${nm(k)}</h3><p><b>${t}.</b> ${p}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="go" data-k="${key(k)}"></button></div></article>`).join('');
 // Comparison: two layers slide in opposite directions, so the browser only moves them and never redraws the photos.
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.cmp').forEach(box=>{const after=box.querySelector('.after'),pic=after.firstElementChild,knob=box.querySelector('.knob'),inp=box.querySelector('input');
@@ -252,18 +249,20 @@ document.querySelectorAll('.cmp').forEach(box=>{const after=box.querySelector('.
  box.addEventListener('pointermove',e=>{if(!down)return;if(!live){if(Math.abs(e.clientX-x0)<4)return;live=used=true;box.setPointerCapture(e.pointerId)}at(e)});
  box.addEventListener('pointerup',e=>{if(down&&!live){used=true;at(e)}down=false});box.addEventListener('pointercancel',()=>down=false);
  inp.oninput=()=>{used=true;to(+inp.value)};
- // A small nudge the first time it comes into view, to show that it slides.
- if(!still)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();[[500,66],[1050,36],[1600,50]].forEach(([t,v])=>setTimeout(()=>used||to(v),t))},{threshold:.6}).observe(box)});
+ // On arrival the finish wipes across the whole car, then rests in the middle for the visitor to drag.
+ if(still)return;let t0=0,wr=0;const ez=t=>t<0?0:t>1?1:t*t*t*(t*(6*t-15)+10);
+ const wipe=t=>{if(used){wr=0;return}t0||=t;const q=(t-t0)/1000,v=q<1.9?100-94*ez((q-.25)/1.65):6+44*ez((q-2.2)/1.1);now=goal=v;put(v);inp.value=v;wr=q<3.35?requestAnimationFrame(wipe):0};
+ put(now=goal=100);new IntersectionObserver(e=>{const q=e[e.length-1];if(q.intersectionRatio>=.5&&!wr&&now===100&&!used){t0=0;wr=requestAnimationFrame(wipe)}else if(!q.isIntersecting){cancelAnimationFrame(wr);wr=0;used=false;put(now=goal=100)}},{threshold:[0,.5]}).observe(box)});
 $('#bays').onclick=e=>{const b=e.target.closest('button');if(b)flip(b.dataset.k)};
-// Wheel: twelve rendered frames, picked by the slider.
-{const box=$('#whl .shot'),cv=box.querySelector('canvas'),x=cv.getContext('2d'),fr=[];let ok=0,raf=0;
- const draw=()=>{raf=0;if(ok<12)return;x.drawImage(fr[Math.round(+$('#pull').value)],0,0,1280,720);cv.hidden=false};
- const load=()=>{for(let i=0;i<12;i++){const m=new Image;m.onload=()=>{if(++ok===12){draw();play()}};m.src=`w${String(i).padStart(2,'0')}.jpg`;fr.push(m)}};
- let touched=false;$('#pull').oninput=()=>{touched=true;raf||=requestAnimationFrame(draw)};
- const play=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||touched)return;o.disconnect();const t0=performance.now();const go=t=>{if(touched)return;const q=Math.min(1,(t-t0)/2200);$('#pull').value=11*q*q*(3-2*q);draw();if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)},{threshold:.55}).observe(box)};
- new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'900px'}).observe(box)}
+// Each service has a short rendered film. It plays when the bay scrolls in, then settles into the full-quality photo.
+if(!still)document.querySelectorAll('.bay video').forEach(v=>{const box=v.parentElement;v.muted=true;let ready=false,seen=false;
+ const fail=()=>{v.remove()},go=()=>{v.play().catch(()=>{v.style.opacity=0})};
+ v.onerror=fail;v.onended=()=>v.style.opacity=0;v.onloadeddata=()=>{ready=true;if(seen)go()};
+ new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();v.poster=v.dataset.v+'-0.jpg';v.src=v.dataset.v+'.mp4';v.preload='auto';v.load()},{rootMargin:'130% 0px'}).observe(box);
+ new IntersectionObserver(e=>{const q=e[e.length-1];if(q.intersectionRatio>=.5&&!seen){seen=true;if(ready)go()}else if(!q.isIntersecting&&seen){seen=false;v.pause();if(ready)v.currentTime=0;v.style.opacity=1}},{threshold:[0,.5]}).observe(box)});
+else document.querySelectorAll('.bay video').forEach(v=>v.remove());
 $('#sets').innerHTML=B.map((b,i)=>`<article><img src="build${i+1}.jpg" alt="${b[0]} on the 3D car" width="960" height="600"><div class="txt"><h3>${b[0]}</h3><p>${b[1]}</p><p>${b[2].map(k=>S.find(s=>s[0]===k)[1].replace('&','&amp;')).join(', ')}</p><button type="button" data-b="${i}">Load on the car</button></div></article>`).join('');
-function show(last){
+function show(last){moved=true;
  car3?.set(on,paint,last);$('#stage').classList.toggle('tags',on.includes('pms')&&!!car3);
  document.querySelectorAll('#dock [data-k]').forEach(b=>b.setAttribute('aria-pressed',on.includes(b.dataset.k)));
  document.querySelectorAll('#paint button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===paint));
@@ -301,10 +300,10 @@ async function boot(){try{
  $('#stage').insertAdjacentHTML('beforeend',TAGS.map(t=>`<div class="tag"><span>${t[0]}</span></div>`).join(''));
  const el=[...document.querySelectorAll('.tag')];
  c.onFrame(p=>{if(!on.includes('pms'))return;const b=$('#stage');el.forEach((e,i)=>{const[x,y]=p(TAGS[i][1]*c.front,TAGS[i][2],TAGS[i][3]*c.front);e.style.transform=`translate(${x*b.clientWidth}px,${y*b.clientHeight}px)`})});
- car3=c;c.set(on,paint,'hero',true);show();$('#stage').classList.add('live');
+ if(still||hot?.data)c.set(on,paint,'hero',true);else{c.set([],paint,'sus',true);moved=false;setTimeout(()=>{if(!moved)c.set(on,paint,'hero')},650)}car3=c;$('#stage').classList.toggle('tags',on.includes('pms'));$('#stage').classList.add('live');
  $('#turn').onclick=e=>{const b=e.target.closest('button');if(b)c.turn(b.nextElementSibling?-.7:.7)};
 }catch(e){console.error(e);$('#load').textContent='The 3D view could not load here. You can still pick services below.'}}
-show();boot();hot?.ready?hot.ready(start):start(hot?.data);
+show();moved=false;boot();hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
 </body>
