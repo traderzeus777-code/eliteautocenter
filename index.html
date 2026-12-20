@@ -91,16 +91,36 @@ h1{font-size:clamp(34px,4.5vw,58px)}.lead p{max-width:36ch;font-size:17px;margin
 </div></section>
 
 <style>
-#services{background:linear-gradient(transparent calc(100% - 44px),#a30f1a 0 calc(100% - 30px),transparent 0),#3d4045;padding-bottom:calc(clamp(48px,7vw,96px) + 44px)}
-#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;margin-top:44px}
-#list h3{padding-bottom:12px;border-bottom:2px solid var(--gold);font-size:24px}
-#list dl{margin:0}#list dt{font-weight:640;margin-top:20px;font-size:17px}#list dd{margin:4px 0 0}
-@media(max-width:860px){#list{grid-template-columns:minmax(0,1fr);gap:40px}}
+#services{background:#0b0b0c}
+#services .head{padding:clamp(56px,8vw,110px) max(5vw,16px) clamp(28px,4vw,52px)}
+#services .head p{margin-top:14px;font-size:17px}
+#jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+#jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;background:#232325;color:#fff;text-decoration:none;font-weight:560}#jump a:hover{background:#343437}
+.bay{position:relative;min-height:max(41vw,540px);display:flex;align-items:center;overflow:hidden;border-top:1px solid #ffffff1f;scroll-margin-top:0}
+.bay .shot{position:absolute;top:0;bottom:0;right:0;width:73%}.bay.r .shot{right:auto;left:0}
+.bay .shot img,.bay .shot canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bay .shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0b0c 0,#0b0b0c80 9%,transparent 20%)}
+.bay.r .shot::after{background:linear-gradient(270deg,#0b0b0c 0,#0b0b0c80 9%,transparent 20%)}
+.bay .say{position:relative;z-index:2;width:min(380px,29%);margin:32px 0 32px max(3.4vw,16px)}
+.bay.r .say{margin:32px max(3.4vw,16px) 32px auto}
+.bay h3{font-size:clamp(26px,2.9vw,42px);line-height:1.05}
+.bay .say>p{margin-top:12px;font-size:17px}
+.bay ul{list-style:none;margin:18px 0 0;padding:0}.bay li{padding:9px 0;border-top:1px solid #ffffff33}
+.bay .go{margin-top:20px}.bay .go[aria-pressed=true]{background:#fff}
+.bay .after{clip-path:inset(0 0 0 var(--cut,50%))}
+.bay .knob{position:absolute;z-index:3;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;pointer-events:none}
+.bay .knob::after{content:"↔";position:absolute;top:34%;left:-24px;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:20px}
+.bay .ba{position:absolute;z-index:3;top:20px;padding:5px 12px;border-radius:3px;background:#0b0b0cd9;font-size:14px;font-weight:600;pointer-events:none}.ba.b{left:max(5vw,16px)}.ba.a{right:max(5vw,16px)}.bay.r .ba.a{right:16%}
+.bay .shot input{position:absolute;z-index:4;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.bay .shot:focus-within .knob::after{outline:3px solid var(--gold);outline-offset:3px}
+#pull{display:block;width:100%;height:44px;margin-top:8px;accent-color:var(--gold);background:none;padding:0}
+#whl label{margin-top:16px;display:block;font-weight:600}
+@media(max-width:860px){.bay,.bay.r{display:block;min-height:0}.bay .shot,.bay.r .shot{position:relative;inset:auto;width:100%;aspect-ratio:4/3}.bay .shot::after,.bay.r .shot::after{background:linear-gradient(transparent 80%,#0b0b0c)}.bay .say,.bay.r .say{margin:0;padding:8px 16px 36px;width:auto}.bay h3{font-size:30px}.bay .ba{top:12px}.bay.r .ba.a{right:16px}}
 </style>
-<section id="services" class="band"><div class="in">
-<h2>Nine services, one shop</h2>
-<div id="list"></div>
-</div></section>
+<section id="services">
+<div class="head"><div class="in"><h2>Every service, up close</h2><p>Nine stations in one shop. Look at the parts and the finish, then add what your car needs.</p><div id="jump" role="navigation" aria-label="Jump to a service"></div></div></div>
+<div id="bays"></div>
+</section>
 
 <style>
 #shop{background:#0b0b0c}
@@ -201,12 +221,36 @@ const B=[['Daily driver','Protection first, so the car stays easy to live with.'
 let car3=null,on=['det','ppf','whl'],paint=P[0][1];
 $('#dock').innerHTML=S.map(s=>`<button type="button" data-k="${s[0]}">${s[1].replace('&','&amp;')}</button>`).join('')+'<button type="button" id="reset">Back to stock</button>';
 $('#paint').insertAdjacentHTML('beforeend',P.map(p=>`<button type="button" data-c="${p[1]}" aria-label="${p[0]}" style="--c:${p[1]}"><i></i></button>`).join(''));
-$('#list').innerHTML=['Maintain and protect','Style and bodywork','Ride and power'].map(g=>`<div><h3>${g}</h3><dl>${S.filter(s=>s[4]===g).map(s=>`<dt>${s[1].replace('&','&amp;')}</dt><dd>${s[3]}</dd>`).join('')}</dl></div>`).join('');
+const BAY=[
+['ppf','A clear shield you can barely see','Film is laid over the painted panels that take the most hits, then trimmed and sealed at the edges.',['Guards against stone chips and light scratches','Covers high-impact panels or the whole body','Can be removed and replaced later'],['ppf.jpg'],'r'],
+['tint','Cooler, darker, more private','Drag across the car to compare clear glass with dark tint.',['Cuts glare and cabin heat','Keeps the interior out of sight','Shades to suit your car and local rules'],['tin0.jpg','tin1.jpg','Clear glass','Tinted'],'r'],
+['det','From tired paint to wet-look gloss','Drag across the hood. One side is dull and dusty, the other is corrected and coated.',['Deep clean before any polishing','Machine correction brings back the shine','Coating helps water bead and roll off'],['det0.jpg','det1.jpg','Before','Coated'],'r'],
+['whl','Every layer of the wheel, matched','Tire, rim, caliper and disc have to work as one set.',['Wheel size and offset checked for your model','Tires mounted and balanced','Brake discs, calipers and hardware'],['seq'],''],
+['sus','The stance starts here','Coilovers set how low the car sits and how it handles the road.',['Coilovers, springs and dampers','Arms, bushings and ball joints','Ride height set for comfort or control'],['sus.jpg'],''],
+['cf','Lighter panels, real weave','Roof, hood panel, mirrors and side blades, swapped for carbon fiber.',['Test-fitted before final install','Gloss or matte finish','Mix with your factory paint'],['cf.jpg'],''],
+['perf','Sound and power, planned together','A full titanium-look exhaust, from the muffler to four burnt-blue tips.',['Exhaust and intake upgrades','Brake upgrades to match the power','Parts chosen as one package'],['perf.jpg'],'r'],
+['mod','A cabin worth opening the door for','Two-tone seats, warm ambient lines and trim that suits the car.',['Seat and panel retrim','Ambient and exterior lighting','Body add-ons and accessories'],['mod.jpg'],'r'],
+['cus','Yours, and nobody else\'s','Stripes, finishes and one-off pieces built around your idea.',['Custom graphics and color accents','One-off parts and fabrication','Design agreed before work starts'],['cus.jpg'],'r'],
+['pms','The parts that keep it healthy','Filters, battery, plugs and brakes, checked on schedule.',['Oil, oil filter and air filter','Battery and spark plugs','Brake discs, pads and fluids'],['pms.jpg'],'r']];
+const key=k=>k==='tint'?'ppf':k,nm=k=>k==='ppf'?'Paint protection film':k==='tint'?'Window tint':k==='pms'?'Preventive maintenance':S.find(s=>s[0]===k)[1].replace('&','&amp;');
+$('#jump').innerHTML=BAY.map(b=>`<a href="#${b[0]}">${nm(b[0])}</a>`).join('');
+$('#bays').innerHTML=BAY.map(([k,t,p,li,im,side])=>`<article class="bay ${side}" id="${k}"><div class="shot">${im[0]==='seq'?'<img src="w11.jpg" alt="Wheel assembly floating apart from the car: brake disc, caliper, gold rim and tire" width="1280" height="720"><canvas width="1280" height="720" hidden></canvas>':im[1]?`<img src="${im[0]}" alt="${nm(k)}: ${im[2]}" width="1440" height="810" loading="lazy"><img class="after" src="${im[1]}" alt="${nm(k)}: ${im[3]}" width="1440" height="810" loading="lazy"><span class="knob"></span><span class="ba b">${im[2]}</span><span class="ba a">${im[3]}</span><input type="range" min="0" max="100" value="50" id="cmp-${k}" aria-label="Compare ${im[2]} and ${im[3]}">`:`<img src="${im[0]}" alt="${nm(k)} shown on the 3D car" width="1440" height="810" loading="lazy">`}</div>
+<div class="say"><h3>${nm(k)}</h3><p><b>${t}.</b> ${p}</p>${k==='whl'?'<label for="pull">Slide to pull the wheel apart</label><input type="range" id="pull" min="0" max="11" step="any" value="11">':''}<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="go" data-k="${key(k)}"></button></div></article>`).join('');
+$('#bays').oninput=e=>{if(e.target.id?.startsWith('cmp-'))e.target.closest('.shot').style.setProperty('--cut',e.target.value+'%')};
+$('#bays').onclick=e=>{const b=e.target.closest('button');if(b)flip(b.dataset.k)};
+// Wheel: twelve rendered frames, picked by the slider.
+{const box=$('#whl .shot'),cv=box.querySelector('canvas'),x=cv.getContext('2d'),fr=[];let ok=0,raf=0;
+ const draw=()=>{raf=0;if(ok<12)return;x.drawImage(fr[Math.round(+$('#pull').value)],0,0,1280,720);cv.hidden=false};
+ const load=()=>{for(let i=0;i<12;i++){const m=new Image;m.onload=()=>{if(++ok===12){draw();play()}};m.src=`w${String(i).padStart(2,'0')}.jpg`;fr.push(m)}};
+ let touched=false;$('#pull').oninput=()=>{touched=true;raf||=requestAnimationFrame(draw)};
+ const play=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||touched)return;o.disconnect();const t0=performance.now();const go=t=>{if(touched)return;const q=Math.min(1,(t-t0)/2200);$('#pull').value=11*q*q*(3-2*q);draw();if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)},{threshold:.55}).observe(box)};
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'900px'}).observe(box)}
 $('#sets').innerHTML=B.map((b,i)=>`<article><img src="build${i+1}.jpg" alt="${b[0]} on the 3D car" width="960" height="600"><div class="txt"><h3>${b[0]}</h3><p>${b[1]}</p><p>${b[2].map(k=>S.find(s=>s[0]===k)[1].replace('&','&amp;')).join(', ')}</p><button type="button" data-b="${i}">Load on the car</button></div></article>`).join('');
 function show(last){
  car3?.set(on,paint,last);$('#stage').classList.toggle('tags',on.includes('pms')&&!!car3);
  document.querySelectorAll('#dock [data-k]').forEach(b=>b.setAttribute('aria-pressed',on.includes(b.dataset.k)));
  document.querySelectorAll('#paint button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===paint));
+ document.querySelectorAll('.bay .go').forEach(b=>{const h=on.includes(b.dataset.k);b.setAttribute('aria-pressed',h);b.textContent=h?'Added to your estimate ✓':'Add to my estimate'});
  const s=S.find(s=>s[0]===last);
  $('#say p').textContent=s&&on.includes(last)?s[2]:on.length?on.length+(on.length>1?' services':' service')+' on the car. Tap to add or remove.':'Stock car. Tap a service to begin.';
  $('#mine').innerHTML=on.length?on.map(k=>`<li>${S.find(s=>s[0]===k)[1].replace('&','&amp;')}<button type="button" data-k="${k}">Remove</button></li>`).join(''):'<li>No services picked yet</li>';

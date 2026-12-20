@@ -19,6 +19,8 @@ Opening `index.html` by double-clicking will not load the 3D car. It needs a loc
 | `garage.js` | The 3D shop around the car |
 | `car.json` | The 3D car model |
 | `poster.jpg` | Still image shown while the 3D loads |
+| `ppf`, `tin*`, `det*`, `sus`, `cf`, `perf`, `mod`, `cus`, `pms` (.jpg) | Close-up service images |
+| `w00.jpg` to `w11.jpg` | Wheel pull-apart frames |
 | `build*.jpg`, `shop*.jpg`, `logo.png`, `icon.png` | Images |
 
 ## Before the official launch
