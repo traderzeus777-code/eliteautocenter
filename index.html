@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Elite Autocenter concept</title>
-<meta name="description" content="Design concept for Elite Autocenter, a premium auto service center in Pasay. Explore the 3D garage, pick services and prepare an estimate request.">
+<meta name="description" content="Design concept for Elite Autocenter, a premium auto center in Pasay. Maintenance, paint protection, tint, coating, wheels, carbon fiber, performance and suspension.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:title" content="Elite Autocenter concept">
-<meta property="og:description" content="Step inside the 3D garage and build your car.">
+<meta property="og:description" content="Your car, perfected. Premium auto center in Pasay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="image" href="intro-gold.webp"><link rel="preload" as="image" href="intro-silver.webp"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
@@ -21,11 +21,70 @@ h1,h2,h3{font-stretch:118%;font-weight:640;line-height:1.06;margin:0;text-wrap:b
 h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:20px;line-height:1.2}p{margin:0;max-width:62ch}
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:4px;background:var(--gold);color:var(--ink);font-weight:640;text-decoration:none}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:640;text-decoration:none}
 .go:hover{background:#e6cb95}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--pad:max(5vw,20px)}
+body{background:#000;color:#f5f3ee;font-size:17px;line-height:1.45}
+h1,h2,h3{font-stretch:108%;font-weight:620;letter-spacing:-.028em;line-height:1}
+h2{font-size:clamp(38px,6vw,84px)}
+html{scroll-padding-top:0}
+.go{min-height:50px;padding:10px 26px;font-weight:600;transition:background .25s,color .25s}
+#faq,#find{scroll-margin-top:90px}
+.soft{color:#a9a7a2}
+.note{background:#000;color:#a9a7a2;font-size:12px;text-align:center;padding:6px 16px}.note p{max-width:none}
+nav{position:sticky;top:0;z-index:40;height:60px;margin-bottom:-60px;display:flex;align-items:center;gap:34px;padding:0 var(--pad);transition:background .35s}
+nav.solid{background:#000000b8;-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px)}
+nav a{color:inherit;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}nav a:not(.go):hover{color:var(--gold)}
+nav .mark{margin-right:auto}nav .mark img{width:52px;height:38px;display:block}nav .go{min-height:38px;padding:6px 18px;color:var(--ink)}
+#top{position:relative;height:calc(100svh - 30px);min-height:560px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;left:0;top:0;width:100%;height:86%;object-fit:cover;object-position:50% 60%;display:block;background:url(spin-first.webp) 50% 60%/cover}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,transparent 18%),linear-gradient(0deg,#000 14.2%,#0009 24%,transparent 38%)}
+.lead{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(28px,5vh,56px);display:flex;align-items:flex-end;gap:20px 40px;pointer-events:none}.lead>div{margin-right:auto}.lead .go,#paint{pointer-events:auto}
+h1{font-size:clamp(44px,7.2vw,108px)}.lead p{margin-top:14px;font-size:clamp(17px,1.5vw,21px);color:#d5d2cb}
+#paint{display:flex;border:0;padding:0;margin:0}#paint legend{position:absolute;clip-path:inset(50%)}#paint button{width:44px;height:44px;border:0;background:none;padding:12px}
+#paint i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff80;transition:transform .25s}#paint [aria-pressed=true] i{transform:scale(1.25);box-shadow:0 0 0 2px #000,0 0 0 3.5px #fff}
+#services{position:relative;background:#000;height:calc(100svh + 10*58svh)}
+.pin{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:#000}
+#film,#film div,#film img,#film video{position:absolute;inset:0;width:100%;height:100%}#film div{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}#film .on{opacity:1;visibility:visible;z-index:1}
+#film img,#film video{object-fit:cover;display:block}#film video{transition:opacity .6s}#film .on img:last-of-type{animation:drift 9s cubic-bezier(.2,.5,.3,1) both}@keyframes drift{from{transform:scale(1.05)}to{transform:none}}
+.pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#000 4%,#000b 24%,transparent 50%),linear-gradient(#000,transparent 14%),linear-gradient(0deg,#000,transparent 16%)}
+#list{position:absolute;z-index:3;left:var(--pad);top:0;bottom:0;display:flex;align-items:center}
+#list ol{list-style:none;margin:0;padding:0}#list li{position:relative}
+#list button.n{display:block;border:0;background:none;padding:0;text-align:left;color:#f5f3ee;font-size:min(2.5vw,4.5svh);line-height:1.62;font-weight:500;font-stretch:108%;letter-spacing:-.02em;opacity:.42;transition:opacity .5s,color .5s}#list button.n:hover{opacity:.7}
+#list .on button.n{opacity:1}
+#list .more{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .5s,visibility .5s}#list .more>div{overflow:hidden;display:flex;align-items:center;gap:22px;font-size:17px;color:#a9a7a2}#list .on .more{grid-template-rows:1fr;opacity:1;visibility:visible}
+#list .add{border:0;background:none;color:var(--gold);padding:0;min-height:44px;font-size:17px;font-weight:560}#list .add:hover{color:#f0d9a6}#list .add[aria-pressed=true]{color:#f5f3ee}
+#shop{position:relative;background:#000;padding:clamp(110px,18vh,200px) 0 clamp(70px,10vh,120px);text-align:center}
+#shop .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 var(--pad);margin:clamp(36px,6vh,68px) 0 34px}#shop img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:26px;display:block}
+.txt{color:var(--gold);text-decoration:none;font-size:19px;display:inline-block;padding:10px 0}.txt:hover{text-decoration:underline;text-underline-offset:5px}
+#estimate{background:#000;padding:clamp(80px,13vh,150px) var(--pad);text-align:center}#estimate .in{max-width:860px}
+#mine{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:clamp(30px,5vh,52px) 0}#mine button{min-height:48px;padding:8px 20px;border:0;border-radius:99px;background:#1d1d1f;color:#f5f3ee;transition:background .25s}#mine button:hover{background:#303033}#mine [aria-pressed=true]{background:var(--gold);color:var(--ink)}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}.w{grid-column:1/-1}
+label{display:grid;gap:7px;font-size:15px;color:#a9a7a2;padding-left:2px}input{width:100%;min-height:56px;padding:12px 18px;border:0;border-radius:16px;background:#1d1d1f;color:#f5f3ee;font-size:17px}
+form .go{justify-self:center;margin-top:18px;min-width:200px}#out{background:#1d1d1f;border-radius:18px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}form .tiny{justify-self:center;font-size:13px;color:#a9a7a2;text-align:center}
+#faq{background:#000;padding:0 var(--pad) clamp(80px,12vh,140px)}#faq .in{max-width:860px}
+#faq details{border-top:1px solid #ffffff26}#faq details:last-child{border-bottom:1px solid #ffffff26}#faq summary{cursor:pointer;min-height:68px;display:flex;align-items:center;font-size:20px;font-weight:560;list-style:none}#faq summary::-webkit-details-marker{display:none}#faq summary:hover,#faq [open] summary{color:var(--gold)}#faq details p{padding-bottom:24px;color:#d5d2cb}
+#find{background:#000;text-align:center}#find .way{padding:0 var(--pad) clamp(36px,6vh,60px)}#find p{margin:18px auto 22px;font-size:19px}
+#map{position:relative;height:clamp(340px,62vh,620px);background:#17181a;display:grid;place-items:center}#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#map img{width:150px;height:auto;display:block}
+footer{background:#000;color:#a9a7a2;font-size:13px;padding:26px var(--pad) 34px;display:flex;flex-wrap:wrap;gap:6px 28px}footer a{color:inherit;display:inline-block;padding:4px 0}footer p{max-width:none}footer p:first-child{margin-right:auto;font-size:15px;color:#f5f3ee}
+#bar{display:none}
+.wait{opacity:0;transform:translateY(30px)}.in-view{opacity:1;transform:none;transition:opacity .9s var(--d,0s) cubic-bezier(.2,.7,.2,1),transform 1s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
+@media(max-width:760px){
+nav{gap:14px}nav .l,nav .go{display:none}
+#top{height:auto;min-height:0;display:flex;flex-direction:column}#stage{position:relative;inset:auto;height:62svh;min-height:380px}#stage canvas{height:100%;object-position:61% 50%;background-position:61% 50%}#stage::after{background:linear-gradient(#0009,transparent 16%),linear-gradient(0deg,#000,transparent 22%)}
+.lead{position:relative;left:auto;right:auto;bottom:auto;display:grid;justify-items:center;text-align:center;padding:6px var(--pad) 20px;gap:18px;margin-top:-40px}.lead>div{margin:0}#paint{order:-1}h1{font-size:50px}
+#services{height:calc(100svh + 10*46svh)}#film{bottom:auto;height:58svh}#film img,#film video{object-position:var(--x,62%) 50%}
+.pin::after{background:linear-gradient(#000c,transparent 12%),linear-gradient(0deg,#000 42%,transparent 60%)}
+#list{left:0;right:0;top:56svh;bottom:88px;display:block;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 24%,#000 66%,transparent);mask:linear-gradient(transparent,#000 24%,#000 66%,transparent)}#list ol{text-align:center;transition:transform .6s cubic-bezier(.2,.8,.2,1);padding-top:8svh}
+#list button.n{width:100%;text-align:center;font-size:34px;line-height:1.45;opacity:.36}#list .more>div{justify-content:center}
+#shop .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px}#shop .row img{flex:none;width:84vw;scroll-snap-align:center;border-radius:20px}
+form{grid-template-columns:minmax(0,1fr)}footer{padding-bottom:100px}
+#bar{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:5px;border-radius:99px;background:#2a2a2ccc;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transform:translate(-50%,160%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s}#bar.up{transform:translate(-50%,0);visibility:visible}#bar a{display:grid;place-items:center;min-height:46px;padding:0 24px;border-radius:99px;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}#bar .n{background:var(--gold);color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -66,299 +125,96 @@ window.opened=new Promise(ok=>{const el=document.getElementById('intro'),root=do
  el.addEventListener('animationstart',e=>{if(e.animationName==='lift'){root.style.overflow='';ok()}});
  el.addEventListener('animationend',e=>{if(e.animationName==='lift')end()});setTimeout(()=>el.isConnected&&end(),6500)});
 </script>
-<style>
-.note{background:var(--silver);color:var(--ink);font-size:13px;text-align:center;padding:7px 16px}.note p{max-width:none}
-#top{position:relative;background:#0b0b0c}
-nav{position:relative;z-index:3;display:flex;align-items:center;gap:8px 28px;padding:14px max(5vw,16px)}
-nav a{color:inherit;text-decoration:none;font-weight:540;min-height:44px;display:inline-flex;align-items:center}
-nav a:not(.go,.mark):hover{text-decoration:underline;text-underline-offset:5px}
-nav .mark{gap:12px;font-size:20px;font-stretch:125%;font-weight:680;letter-spacing:-.02em;margin-right:auto}
-nav .mark img{width:60px;height:44px;display:block}
-nav .go{color:var(--ink);padding:8px 18px;min-height:44px}
-.lead{position:absolute;z-index:2;left:max(5vw,16px);bottom:44px;pointer-events:none}#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#08090acc,transparent 22%),radial-gradient(90% 90% at 0 100%,#08090af2 12%,#08090a99 42%,transparent 68%),radial-gradient(120% 100% at 60% 45%,transparent 55%,#08090aa6)}
-h1{font-size:clamp(34px,4.5vw,58px)}.lead p{max-width:36ch;font-size:17px;margin-top:16px}
-#top{border-bottom:12px solid;border-image:repeating-linear-gradient(90deg,#c9971c 0 9px,#17140a 9px 18px) 12}#stage{position:relative;overflow:hidden;height:min(80vh,780px);min-height:540px;margin-top:-72px;background:#0b0b0c url(poster.jpg) center/cover}
-#stage canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity .7s;cursor:grab;outline:0}
-#stage canvas:active{cursor:grabbing}#stage.live canvas{opacity:1}
-#load{position:absolute;z-index:2;right:max(5vw,16px);bottom:26px;width:min(260px,60vw);font-size:14px}
-#load i{display:block;height:4px;margin-top:8px;background:#ffffff30}#load b{display:block;height:100%;width:0;background:var(--gold)}
-.live #load{display:none}
-#turn{position:absolute;z-index:2;right:max(5vw,16px);bottom:18px;display:none;align-items:center;gap:6px;font-size:14px}.live #turn{display:flex}
-#turn button{width:48px;height:48px;border:1px solid #ffffff55;border-radius:50%;background:#0b0b0ccc;font-size:20px;line-height:1}#turn button:hover{border-color:#fff}
-#turn span{margin-right:8px}
-.tag{position:absolute;z-index:1;left:0;top:0;pointer-events:none;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .3s}
-.tag span{position:absolute;left:34px;top:-47px;background:#fff;color:var(--ink);padding:4px 10px;border-radius:3px}
-.tag::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #0b0b0c,0 0 0 5px var(--gold)}
-.tag::after{content:"";position:absolute;width:42px;height:1.5px;background:#fff;transform-origin:0 0;transform:translate(6px,-8px) rotate(-38deg)}
-.tags .tag{opacity:1}
-nav a{white-space:nowrap}@media(max-width:980px){nav a:not(.mark,.go){display:none}}
-@media(max-width:760px){nav a:not(.mark,.go){display:none}nav{gap:8px}nav .mark{font-size:17px;gap:9px}nav .mark img{width:50px;height:37px}nav .go{padding:8px 14px}
-.lead{position:static;background:#0b0b0c;padding:10px 16px 0}.lead p{max-width:none;margin-top:10px}#stage{margin-top:0;height:86vw;min-height:310px;max-height:520px}#stage::after{background:linear-gradient(#0b0b0c,transparent 16%)}#turn span{display:none}.tag{font-size:13px}.tag span{left:20px;top:-38px;padding:2px 7px}.tag::after{width:26px}.tag:nth-last-of-type(1) span{top:16px;left:10px}.tag:nth-last-of-type(1)::after{display:none}.tag:nth-last-of-type(4) span{left:auto;right:20px}.tag:nth-last-of-type(4)::after{transform:translate(-6px,-8px) rotate(218deg)}#turn{bottom:10px}}
-</style>
-<div class="note"><p>Design concept for review. This is not the shop's official website.</p></div>
+<div class="note"><p>Design concept. Not the official site.</p></div>
+<nav aria-label="Main"><a class="mark" href="#top" aria-label="Elite Autocenter, home"><img src="logo.png" alt="" width="52" height="38"></a><a class="l" href="#services">Services</a><a class="l" href="#shop">Shop</a><a class="l" href="#find">Visit</a><a class="go" href="#estimate">Estimate</a></nav>
 <header id="top">
-<nav aria-label="Main"><a class="mark" href="#top"><img src="logo.png" alt="" width="60" height="44">Elite Autocenter</a><a href="#services">Services</a><a href="#shop">The shop</a><a href="#builds">Build ideas</a><a href="#visit">How it works</a><a href="#find">Find us</a><a class="go" href="#estimate">Get an estimate</a></nav>
-<div class="lead"><h1>Step inside.<br>Build your car.</h1><p>You are on the Elite shop floor. Tap a service to see it on the car, then send your picks for an estimate.</p></div>
-<div id="stage" role="group" aria-label="3D sports car that changes with the services you pick">
-<div id="load"><span>Loading the 3D car</span><i><b></b></i></div>
-<div id="turn"><span>Drag to look around</span><button type="button" aria-label="Turn car left">←</button><button type="button" aria-label="Turn car right">→</button></div>
-</div>
+<div id="stage" tabindex="0" role="group" aria-label="Sports car in the Elite garage. Drag, or use the left and right arrow keys, to turn it."><canvas width="1280" height="720" aria-hidden="true"></canvas></div>
+<div class="lead"><div><h1>Your car, perfected.</h1><p>Premium auto center in Pasay.</p></div><fieldset id="paint"><legend>Paint colour</legend></fieldset></div>
 </header>
-
-<style>
-#pick{background:#0b0b0c;color:#fff;padding:22px max(5vw,16px) 34px}
-#say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;min-height:56px;margin-bottom:16px}
-#say p{font-size:17px;max-width:58ch}
-#paint{display:flex;gap:2px;border:0;padding:0;margin:0}
-#paint legend{position:absolute;clip-path:inset(50%)}
-#paint button{width:44px;height:44px;border:0;background:none;padding:8px}
-#paint i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff66}
-#paint [aria-pressed=true] i{box-shadow:0 0 0 3px #0b0b0c,0 0 0 5px var(--gold)}
-#dock{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
-#dock{grid-template-columns:repeat(5,minmax(0,1fr))}
-#dock button{min-height:64px;text-align:left;padding:10px 14px;border:0;border-radius:4px;background:#232325;color:#fff;font-weight:560;line-height:1.25;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#dock button:not([aria-pressed=true]):hover{background:#343437}#dock [aria-pressed=true]:hover{background:#e6cb95}
-#dock button::after{content:"+";font-size:22px;font-weight:400}
-#dock [aria-pressed=true]{background:var(--gold);color:var(--ink)}#dock [aria-pressed=true]::after{content:"✓";font-size:17px}
-#dock #reset{background:none;box-shadow:inset 0 0 0 1px #ffffff55}#dock #reset::after{content:""}
-#pick :focus-visible{outline-color:#fff}
-@media(max-width:900px){#dock{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section id="pick" aria-label="Choose services"><div class="in">
-<div id="say"><p aria-live="polite"></p><fieldset id="paint"><legend>Paint colour</legend></fieldset></div>
-<div id="dock"></div>
-</div></section>
-
-<style>
-#services{background:#0b0b0c}
-#services .head{padding:clamp(56px,8vw,110px) max(5vw,16px) clamp(28px,4vw,52px)}
-#services .head p{margin-top:14px;font-size:17px}
-#jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-#jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;background:#232325;color:#fff;text-decoration:none;font-weight:560}#jump a:hover{background:#343437}
-.bay{position:relative;min-height:max(41vw,540px);display:flex;align-items:center;overflow:hidden;border-top:1px solid #ffffff1f;scroll-margin-top:0}
-.bay .shot{position:absolute;top:0;bottom:0;right:0;width:73%}.bay.r .shot{right:auto;left:0}
-.bay .shot video{transition:opacity .6s}.bay .shot img,.bay .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.bay .shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0b0c 0,#0b0b0c80 9%,transparent 20%)}
-.bay.r .shot::after{background:linear-gradient(270deg,#0b0b0c 0,#0b0b0c80 9%,transparent 20%)}
-.bay .say{position:relative;z-index:2;width:min(380px,29%);margin:32px 0 32px max(3.4vw,16px)}
-.bay.r .say{margin:32px max(3.4vw,16px) 32px auto}
-.bay h3{font-size:clamp(26px,2.9vw,42px);line-height:1.05}
-.bay .say>p{margin-top:12px;font-size:17px}
-.bay ul{list-style:none;margin:18px 0 0;padding:0}.bay li{padding:9px 0;border-top:1px solid #ffffff33}
-.bay .go{margin-top:20px}.bay .go[aria-pressed=true]{background:#fff}
-.bay .after{position:absolute;inset:0;overflow:hidden}.bay .after,.bay .after img,.bay .knob{will-change:transform;backface-visibility:hidden}.cmp{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}.cmp img{-webkit-user-drag:none;pointer-events:none}
-.bay .knob{position:absolute;z-index:3;inset:0;border-left:2px solid #fff;pointer-events:none}
-.bay .knob::after{content:"↔";position:absolute;top:34%;left:-27px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:20px}
-.bay .ba{position:absolute;z-index:3;top:20px;padding:5px 12px;border-radius:3px;background:#0b0b0cd9;font-size:14px;font-weight:600;pointer-events:none}.ba.b{left:max(5vw,16px)}.ba.a{right:max(5vw,16px)}.bay.r .ba.a{right:16%}
-.bay .shot input{position:absolute;left:0;bottom:0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
-.bay .shot:focus-within .knob::after{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:860px){.bay,.bay.r{display:block;min-height:0}.bay .shot,.bay.r .shot{position:relative;inset:auto;width:100%;aspect-ratio:4/3}.bay .shot::after,.bay.r .shot::after{background:linear-gradient(transparent 80%,#0b0b0c)}.bay .say,.bay.r .say{margin:0;padding:8px 16px 36px;width:auto}.bay h3{font-size:30px}.bay .ba{top:12px}.bay.r .ba.a{right:16px}}
-.wait{opacity:0;transform:translateY(26px)}.wait.l{transform:translateX(-34px)}.wait.rr{transform:translateX(34px)}
-.in-view{opacity:1;transform:none;transition:opacity .7s var(--d,0s) cubic-bezier(.2,.7,.2,1),transform .8s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
-</style>
-<section id="services">
-<div class="head"><div class="in"><h2>Every service, up close</h2><p>Nine stations in one shop. Look at the parts and the finish, then add what your car needs.</p><div id="jump" role="navigation" aria-label="Jump to a service"></div></div></div>
-<div id="bays"></div>
-</section>
-
-<style>
-#shop{background:#0b0b0c}
-#shop .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-#shop figure{margin:0}#shop img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;filter:contrast(1.06) saturate(1.05)}
-#shop figcaption{margin-top:10px;font-size:15px}
-@media(max-width:860px){#shop .row{grid-template-columns:minmax(0,1fr);gap:24px}}
-</style>
-<section id="shop" class="band"><div class="in">
-<h2>The real shop floor</h2>
-<p style="margin-top:14px;font-size:17px">The 3D garage above is modelled on these bays in Pasay. Come by and see the work in person.</p>
-<div class="row">
-<figure><img src="shop1.jpg" alt="Service floor with cars on lifts and a glass showroom upstairs" width="680" height="510" loading="lazy"><figcaption>The service floor, with lifts along the wall</figcaption></figure>
-<figure><img src="shop2.jpg" alt="Sports cars parked between the stairs and the workshop" width="680" height="510" loading="lazy"><figcaption>Sports cars in for work</figcaption></figure>
-<figure><img src="shop3.jpg" alt="Red sports car behind glass in the upstairs showroom" width="680" height="510" loading="lazy"><figcaption>The upstairs showroom from the walkway</figcaption></figure>
-</div></div></section>
-
-<style>
-#builds{background:linear-gradient(#2a2017,#15110d)}
-#sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
-#sets article{background:var(--ink);color:#f3f1ec;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-#sets img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
-#sets .txt{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
-#sets button{margin-top:auto;min-height:48px;border:0;border-radius:4px;background:var(--gold);color:var(--ink);font-weight:640}
-#sets button:hover{background:#e6cb95}
-#sets p+button{margin-top:auto}
-@media(max-width:860px){#sets{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="builds" class="band"><div class="in">
-<h2>Not sure where to start?</h2>
-<p style="margin-top:14px;font-size:17px">Load one of these on the car above, then add or remove anything.</p>
-<div id="sets"></div>
-</div></section>
-
-<style>
-#visit{background:#1b1b1d}
-#visit ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-#visit li{border-top:4px solid var(--silver);padding-top:16px}#visit li:last-child{border-color:var(--gold)}
-#visit li p{margin-top:8px}
-@media(max-width:860px){#visit ol{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="visit" class="band"><div class="in">
-<h2>From message to handover</h2>
-<ol><li><h3>Send your list</h3><p>Pick services on the car and tell us the model, year and what you want fixed or changed.</p></li>
-<li><h3>Get an estimate</h3><p>The shop checks fitment and parts, then replies with options, price and expected time.</p></li>
-<li><h3>Drop off</h3><p>Walk around the car together and agree on the work in writing before anything starts.</p></li>
-<li><h3>Inspect and drive</h3><p>Check the finished work in good light and leave with your care instructions.</p></li></ol>
-</div></section>
-
-<style>
-#estimate{background:#0b0b0c;color:#fff}
-#estimate .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
-#mine{list-style:none;margin:24px 0 0;padding:0}#mine li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff33;font-size:18px;font-weight:560;min-height:52px}
-#mine button{background:none;border:0;color:#fff;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
-label{display:grid;gap:6px;font-weight:560}.w{grid-column:1/-1}
-input,textarea{width:100%;min-height:50px;padding:11px 14px;border:0;border-radius:4px;background:#f3f1ec;color:var(--ink);color-scheme:light}
-#estimate :focus-visible{outline-color:#fff}
-#out{background:#232325;border-radius:4px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-#out[hidden]{display:none}
-footer{background:#0b0b0c;color:#fff;border-top:1px solid #ffffff33;padding:32px max(5vw,16px)}
-footer .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}footer b{display:block;margin-bottom:4px}footer a{color:inherit;overflow-wrap:anywhere;display:inline-block;padding:6px 0}
-@media(max-width:860px){#estimate .in,form{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section id="estimate" class="band"><div class="in">
-<div><h2>Request your estimate</h2><ul id="mine"></ul><p style="margin-top:28px">Prefer to talk? Call <a style="color:inherit;font-weight:640" href="tel:+639317777771">0931 777 7771</a>, Monday to Saturday, 9:00 AM to 6:00 PM.</p></div>
-<form id="f">
-<label>Your name<input id="name" autocomplete="name" required></label>
-<label>Mobile number<input id="tel" type="tel" autocomplete="tel" required></label>
-<label>Car make, model and year<input id="car" required></label>
-<label>Preferred date<input id="date" type="date"></label>
-<label class="w">What should we know?<textarea id="msg" rows="3"></textarea></label>
-<button class="go w">Prepare my request</button>
-<div id="out" class="w" hidden aria-live="polite"></div>
-<button type="button" id="copy" class="go w" hidden>Copy request</button>
-<p class="w" style="font-size:14px">In this concept the request is prepared for copying. The live site would send it straight to the shop.</p>
-</form></div></section>
-<style>
-#find{background:#1b1b1d}
-#find .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 56px;align-items:center}
-#find address{font-style:normal;margin-top:18px;font-size:18px}#find .in p{margin-top:12px}
-#find .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-#find .alt{background:none;color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}#find .alt:hover{background:#ffffff1a}
-#map{position:relative;height:clamp(320px,36vw,460px);border-radius:6px;overflow:hidden;background:#2a2c2f;display:grid;place-items:center;text-align:center;padding:24px}
-#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#map img{width:130px;height:auto;margin:0 auto 14px;display:block}
-@media(max-width:860px){#find .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="find" class="band"><div class="in">
-<div><h2>Find the shop</h2><address>Km 73 W Service Rd, Brgy 201,<br>Pasay City, 1300 Metro Manila</address><p>Monday to Saturday, 9:00 AM to 6:00 PM<br>Sunday closed</p>
-<div class="acts"><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Elite+Autocenter&amp;destination_place_id=ChIJZazjl9zPlzMRzsclNi9MrRc" target="_blank" rel="noopener">Get directions</a><a class="go alt" href="https://waze.com/ul?ll=14.5090306,121.033306&amp;navigate=yes" target="_blank" rel="noopener">Open in Waze</a></div></div>
-<div id="map"><div><img src="logo.png" alt="" width="130" height="96"><b>Elite Autocenter, Pasay City</b><br><a style="color:inherit;display:inline-block;padding:10px" href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener">View on Google Maps</a></div></div>
-</div></section>
-<footer><div class="in"><div><img src="logo.png" alt="" width="88" height="65" style="display:block;margin-bottom:12px"><b>Elite Autocenter</b>Premium auto service center</div><div><b>Address</b>Km 73 W Service Rd, Brgy 201, Pasay City, 1300 Metro Manila<br><a href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener">Open in Google Maps</a></div><div><b>Call or email</b><a href="tel:+639317777771">0931 777 7771</a><br><a href="mailto:admin@elite-autocenter.com">admin@elite-autocenter.com</a></div><div><b>Opening hours</b>Monday to Saturday, 9:00 AM to 6:00 PM<br>Sunday closed</div></div><p class="in" style="font-size:13px;margin-top:28px;opacity:.75;display:block">3D car adapted from “Car Concept”, © 2024 Darmstadt Graphics Group GmbH, by Eric Chadwick, <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Logos, paint and parts changed.</p></footer>
-
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<section id="services" aria-label="Services"><div class="pin"><div id="film" aria-hidden="true"></div><div id="list"><ol></ol></div></div></section>
+<section id="shop"><h2>The real shop.</h2><div class="row"><img src="shop1.jpg" alt="Service floor with cars on lifts and a glass showroom upstairs" width="680" height="510" loading="lazy"><img src="shop2.jpg" alt="Sports cars parked between the stairs and the workshop" width="680" height="510" loading="lazy"><img src="shop3.jpg" alt="Red sports car behind glass in the upstairs showroom" width="680" height="510" loading="lazy"></div><a class="txt" href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener">Read Google reviews</a></section>
+<section id="estimate"><div class="in"><h2>Get your price.</h2><div id="mine" role="group" aria-label="Services for your estimate"></div>
+<form id="f"><label>Name<input id="name" autocomplete="name" required></label><label>Mobile<input id="tel" type="tel" autocomplete="tel" required></label><label>Car and year<input id="car" required></label>
+<button class="go w">Prepare request</button><div id="out" class="w" hidden aria-live="polite"></div><button type="button" id="copy" class="go w" hidden>Copy request</button><p class="w tiny">Concept only. Nothing is sent yet.</p></form></div></section>
+<section id="faq"><div class="in">
+<details><summary>How much?</summary><p>It depends on your car and the parts you choose. Send your list and the shop can price your exact car.</p></details>
+<details><summary>How long?</summary><p>Maintenance is quick and full paint protection takes longer. Ask for the time with your estimate.</p></details>
+<details><summary>Film or coating?</summary><p>Film stops stone chips. Coating adds gloss and makes washing easier. Many owners use both.</p></details></div></section>
+<section id="find"><div class="way"><h2>Come by.</h2><p>Km 73 West Service Road, Pasay<br><span id="open" class="soft">Monday to Saturday, 9:00 AM to 6:00 PM</span></p><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Elite+Autocenter&amp;destination_place_id=ChIJZazjl9zPlzMRzsclNi9MrRc" target="_blank" rel="noopener">Directions</a></div>
+<div id="map"><a href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener" aria-label="Open Elite Autocenter in Google Maps"><img src="logo.png" alt="" width="150" height="110"></a></div></section>
+<div id="bar"><a href="tel:+639317777771">Call</a><a class="n" href="#estimate">Estimate</a></div>
+<footer><p><a href="tel:+639317777771">0931 777 7771</a> &nbsp; <a href="mailto:admin@elite-autocenter.com">admin@elite-autocenter.com</a></p><p>Mon to Sat, 9 to 6. Closed Sunday.</p><p>Car: 3D render adapted from “McLaren Senna Free” by Black Snow, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Logos, paint and parts changed. No carmaker is affiliated with this site.</p></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
-const S=[
-['pms','PMS','Front end open for preventive maintenance: oil, filters, fluids, battery and brakes.','Scheduled oil, filter, fluid, battery and brake checks that catch wear early.','Maintain and protect'],
-['ppf','PPF & tint','Darker glass cuts glare and heat. Clear film shields the paint and stays invisible.','Clear paint protection film against chips and scuffs, plus window film for heat and glare.','Maintain and protect'],
-['det','Detail & coating','Corrected, coated paint goes from flat to mirror-sharp.','Deep cleaning, paint correction and protective coating for a deeper finish.','Maintain and protect'],
-['cf','Carbon fiber parts','Carbon weave on the roof, mirrors, side panels and lower bodywork.','Splitters, skirts, spoilers, mirror caps and other carbon pieces, fitted to your car.','Style and bodywork'],
-['mod','Interior & exterior mods','Tan cabin trim, brighter lights and doors that open up.','Lighting, trim, cabin upgrades and body add-ons that suit how you use the car.','Style and bodywork'],
-['whl','Wheels & parts','Larger gold wheels with red calipers behind them.','Wheel and tire fitment, brakes and replacement parts matched to your model.','Ride and power'],
-['perf','Performance upgrades','Wheels turning and brakes working hard. Power and stopping, planned together.','Intake, exhaust, braking and engine upgrades planned as one package.','Ride and power'],
-['cus','Custom works','A one-off gold twin stripe, nose to roof.','One-off fabrication, graphics and finishes when nothing off the shelf will do.','Style and bodywork'],
-['sus','Suspension upgrades','Lower ride height closes the gap over the tires.','Springs, coilovers, bushings and ride-height setup for comfort or control.','Ride and power']];
-const P=[['Candy red','#a30f22'],['Pearl white','#d8dadb'],['Silver','#8d9296'],['Deep blue','#123f8c'],['Gloss black','#14171a']];
-const B=[['Daily driver','Protection first, so the car stays easy to live with.',['pms','ppf','det'],'#d8dadb'],
-['Street build','A sharper stance and finish without touching the engine.',['det','ppf','whl','sus','cf'],'#123f8c'],
-['Full build','Every upgrade working together, from brakes to bodywork.',['ppf','det','cf','mod','whl','perf','cus','sus'],'#14171a']];
-let moved=false,car3=null,on=['det','ppf','whl'],paint=P[0][1];
-$('#dock').innerHTML=S.map(s=>`<button type="button" data-k="${s[0]}">${s[1].replace('&','&amp;')}</button>`).join('')+'<button type="button" id="reset">Back to stock</button>';
+const S=[['pms','PMS'],['whl','Wheels & parts'],['ppf','PPF & tint'],['det','Detail & coating'],['cf','Carbon fiber'],['mod','Interior & exterior'],['cus','Custom works'],['perf','Performance'],['sus','Suspension']];
+const P=[['Graphite','#4c5056','graphite'],['Candy red','#a30f22','red'],['Pearl white','#d8dadb','white'],['Deep blue','#123f8c','blue'],['Gloss black','#14171a','black']];
+let on=[],paint=P[0][1];
 $('#paint').insertAdjacentHTML('beforeend',P.map(p=>`<button type="button" data-c="${p[1]}" aria-label="${p[0]}" style="--c:${p[1]}"><i></i></button>`).join(''));
-const BAY=[
-['ppf','A clear shield you can barely see','Film is laid over the painted panels that take the most hits, then trimmed and sealed at the edges.',['Guards against stone chips and light scratches','Covers high-impact panels or the whole body','Can be removed and replaced later'],['ppf.jpg'],'r'],
-['tint','Cooler, darker, more private','Drag across the car to compare clear glass with dark tint.',['Cuts glare and cabin heat','Keeps the interior out of sight','Shades to suit your car and local rules'],['tin0.jpg','tin1.jpg','Clear glass','Tinted'],'r'],
-['det','From tired paint to wet-look gloss','Drag across the hood. One side is dull and dusty, the other is corrected and coated.',['Deep clean before any polishing','Machine correction brings back the shine','Coating helps water bead and roll off'],['det0.jpg','det1.jpg','Before','Coated'],'r'],
-['whl','Every layer of the wheel, matched','Tire, rim, caliper and disc have to work as one set.',['Wheel size and offset checked for your model','Tires mounted and balanced','Brake discs, calipers and hardware'],['whl.jpg'],''],
-['sus','The stance starts here','Coilovers set how low the car sits and how it handles the road.',['Coilovers, springs and dampers','Arms, bushings and ball joints','Ride height set for comfort or control'],['sus.jpg'],''],
-['cf','Lighter panels, real weave','Roof, hood panel, mirrors and side blades, swapped for carbon fiber.',['Test-fitted before final install','Gloss or matte finish','Mix with your factory paint'],['cf.jpg'],''],
-['perf','Sound and power, planned together','A full titanium-look exhaust, from the muffler to four burnt-blue tips.',['Exhaust and intake upgrades','Brake upgrades to match the power','Parts chosen as one package'],['perf.jpg'],'r'],
-['mod','A cabin worth opening the door for','Two-tone seats, warm ambient lines and trim that suits the car.',['Seat and panel retrim','Ambient and exterior lighting','Body add-ons and accessories'],['mod.jpg'],'r'],
-['cus','Yours, and nobody else\'s','Stripes, finishes and one-off pieces built around your idea.',['Custom graphics and color accents','One-off parts and fabrication','Design agreed before work starts'],['cus.jpg'],'r'],
-['pms','The parts that keep it healthy','Filters, battery, plugs and brakes, checked on schedule.',['Oil, oil filter and air filter','Battery and spark plugs','Brake discs, pads and fluids'],['pms.jpg'],'r']];
-const key=k=>k==='tint'?'ppf':k,nm=k=>k==='ppf'?'Paint protection film':k==='tint'?'Window tint':k==='pms'?'Preventive maintenance':S.find(s=>s[0]===k)[1].replace('&','&amp;');
-$('#jump').innerHTML=BAY.map(b=>`<a href="#${b[0]}">${nm(b[0])}</a>`).join('');
-$('#bays').innerHTML=BAY.map(([k,t,p,li,im,side])=>`<article class="bay ${side}" id="${k}"><div class="shot${im[1]?' cmp':''}">${im[1]?`<img src="${im[0]}" alt="${nm(k)}: ${im[2]}" width="1440" height="810" loading="lazy"><div class="after"><img src="${im[1]}" alt="${nm(k)}: ${im[3]}" width="1440" height="810" loading="lazy" decoding="async"></div><span class="knob"></span><span class="ba b">${im[2]}</span><span class="ba a">${im[3]}</span><input type="range" min="0" max="100" value="50" id="cmp-${k}" aria-label="Compare ${im[2]} and ${im[3]}">`:`<img src="${im[0]}" alt="${nm(k)} shown on the 3D car" width="1440" height="810" loading="lazy"><video muted playsinline preload="none" width="960" height="540" data-v="${k}" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>`}</div>
-<div class="say"><h3>${nm(k)}</h3><p><b>${t}.</b> ${p}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="go" data-k="${key(k)}"></button></div></article>`).join('');
-// Comparison: two layers slide in opposite directions, so the browser only moves them and never redraws the photos.
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('.cmp').forEach(box=>{const after=box.querySelector('.after'),pic=after.firstElementChild,knob=box.querySelector('.knob'),inp=box.querySelector('input');
- let now=50,goal=50,raf=0,down=false,used=false,rect,x0=0,live=false;
- const put=v=>{after.style.transform=`translate3d(${v}%,0,0)`;pic.style.transform=`translate3d(${-v}%,0,0)`;knob.style.transform=`translate3d(${v}%,0,0)`};
- const tick=()=>{now+=(goal-now)*.38;if(Math.abs(goal-now)<.04)now=goal;put(now);raf=now===goal?0:requestAnimationFrame(tick)};
- const to=v=>{goal=Math.max(0,Math.min(100,v));inp.value=goal;raf||=requestAnimationFrame(tick)};
- const at=e=>to((e.clientX-rect.left)/rect.width*100);put(50);
- box.addEventListener('pointerdown',e=>{if(e.button)return;down=true;rect=box.getBoundingClientRect();x0=e.clientX;live=e.pointerType==='mouse';if(live){used=true;box.setPointerCapture(e.pointerId);at(e)}});
- box.addEventListener('pointermove',e=>{if(!down)return;if(!live){if(Math.abs(e.clientX-x0)<4)return;live=used=true;box.setPointerCapture(e.pointerId)}at(e)});
- box.addEventListener('pointerup',e=>{if(down&&!live){used=true;at(e)}down=false});box.addEventListener('pointercancel',()=>down=false);
- inp.oninput=()=>{used=true;to(+inp.value)};
- // On arrival the finish wipes across the whole car, then rests in the middle for the visitor to drag.
- if(still)return;let t0=0,wr=0;const ez=t=>t<0?0:t>1?1:t*t*t*(t*(6*t-15)+10);
- const wipe=t=>{if(used){wr=0;return}t0||=t;const q=(t-t0)/1000,v=q<1.9?100-94*ez((q-.25)/1.65):6+44*ez((q-2.2)/1.1);now=goal=v;put(v);inp.value=v;wr=q<3.35?requestAnimationFrame(wipe):0};
- put(now=goal=100);new IntersectionObserver(e=>{const q=e[e.length-1];if(q.intersectionRatio>=.5&&!wr&&now===100&&!used){t0=0;wr=requestAnimationFrame(wipe)}else if(!q.isIntersecting){cancelAnimationFrame(wr);wr=0;used=false;put(now=goal=100)}},{threshold:[0,.5]}).observe(box)});
-$('#bays').onclick=e=>{const b=e.target.closest('button');if(b)flip(b.dataset.k)};
-// Each service has a short rendered film. It plays when the bay scrolls in, then settles into the full-quality photo.
-if(!still)document.querySelectorAll('.bay video').forEach(v=>{const box=v.parentElement;v.muted=true;let ready=false,seen=false;
- const fail=()=>{v.remove()},go=()=>{v.play().catch(()=>{v.style.opacity=0})};
- v.onerror=fail;v.onended=()=>v.style.opacity=0;v.onloadeddata=()=>{ready=true;if(seen)go()};
- new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();v.poster=v.dataset.v+'-0.jpg';v.src=v.dataset.v+'.mp4';v.preload='auto';v.load()},{rootMargin:'130% 0px'}).observe(box);
- new IntersectionObserver(e=>{const q=e[e.length-1];if(q.intersectionRatio>=.5&&!seen){seen=true;if(ready)go()}else if(!q.isIntersecting&&seen){seen=false;v.pause();if(ready)v.currentTime=0;v.style.opacity=1}},{threshold:[0,.5]}).observe(box)});
-else document.querySelectorAll('.bay video').forEach(v=>v.remove());
-$('#sets').innerHTML=B.map((b,i)=>`<article><img src="build${i+1}.jpg" alt="${b[0]} on the 3D car" width="960" height="600"><div class="txt"><h3>${b[0]}</h3><p>${b[1]}</p><p>${b[2].map(k=>S.find(s=>s[0]===k)[1].replace('&','&amp;')).join(', ')}</p><button type="button" data-b="${i}">Load on the car</button></div></article>`).join('');
-function show(last){moved=true;
- car3?.set(on,paint,last);$('#stage').classList.toggle('tags',on.includes('pms')&&!!car3);
- document.querySelectorAll('#dock [data-k]').forEach(b=>b.setAttribute('aria-pressed',on.includes(b.dataset.k)));
+$('#mine').innerHTML=S.map(s=>`<button type="button" data-k="${s[0]}">${s[1].replace('&','&amp;')}</button>`).join('');
+const BAY=[['pms','Maintenance','Every layer, checked.','54%'],['whl','Wheels','Fitted to perfection.','72%'],['ppf','Paint protection','The shield you can’t see.','58%'],['tint','Window tint','Cooler. Darker.','66%'],['det','Coating','Let it rain.','40%'],['cf','Carbon fiber','Real weave.','54%'],['mod','Interior and mods','Inside and out.','42%'],['cus','Custom work','Only yours.','62%'],['perf','Performance','Power, uncovered.','58%'],['sus','Suspension','Find your stance.','74%']];
+const key=k=>k==='tint'?'ppf':k,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// One dark stage. Scrolling moves down the list and the scene changes with it.
+const film=$('#film'),list=$('#list ol'),sec=$('#services');
+film.innerHTML=BAY.map(([k,,,x])=>`<div style="--x:${x}" data-v="${k}"></div>`).join('');
+list.innerHTML=BAY.map(([k,t,p],i)=>`<li><button type="button" class="n" data-i="${i}">${t}</button><div class="more"><div><span>${p}</span><button type="button" class="add" data-k="${key(k)}" data-t="${t}"></button></div></div></li>`).join('');
+let cur=-1,near=false;const scene=[...film.children],rows=[...list.children];
+const fill=i=>{const d=scene[i];if(!d||d.firstChild)return;const k=BAY[i][0];d.innerHTML=`<img src="s-${k}.jpg" alt="">`+(still?'':`<video muted playsinline preload="auto" poster="s-${k}-0.jpg" src="s-${k}.mp4" disablepictureinpicture></video>`);
+ const v=d.querySelector('video');if(v){v.muted=true;v.onended=v.onerror=()=>v.style.opacity=0}};
+const roll=()=>{const r=rows[cur];if(r&&innerWidth<=760){let y=0;for(let q=0;q<cur;q++)y+=rows[q].firstChild.offsetHeight;list.style.transform=`translateY(${-y}px)`}else list.style.transform=''};
+const go=i=>{if(i===cur||!near)return;cur=i;[i,i+1,i-1].forEach(fill);scene.forEach((d,n)=>{const was=d.classList.contains('on'),is=n===i;d.classList.toggle('on',is);const v=d.querySelector('video');if(v&&is){v.style.opacity=1;try{v.currentTime=0}catch{}v.play().catch(()=>v.style.opacity=0)}else if(v&&was)v.pause()});
+ rows.forEach((r,n)=>{r.classList.toggle('on',n===i);r.firstChild.setAttribute('aria-current',n===i)});roll()};
+const step=()=>{const b=sec.getBoundingClientRect(),span=b.height-innerHeight;go(Math.max(0,Math.min(9,Math.floor(-b.top/span*10))))};
+new IntersectionObserver(e=>{if(e[0].isIntersecting){near=true;step()}},{rootMargin:'60% 0px'}).observe(sec);
+addEventListener('scroll',step,{passive:true});addEventListener('resize',()=>{step();roll()});
+list.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)return flip(b.dataset.k);const r=sec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(+b.dataset.i+.5)/10})};
+const DIR=1;
+// The car is a set of finished photos, one every 7.5 degrees. Dragging only swaps pictures, so it looks the same on every phone.
+const car=(()=>{const N=48,box=$('#stage'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const sets={};let col='',pos=0,vel=0,goal=null,raf=0,down=false,x0=0,y0=0,live=false,lastT=0,drawn='';
+ const load=async c=>{if(sets[c])return;const im=sets[c]=Array(N);
+  // Twelve angles first so the car can turn at once, then the other 36 to make it smooth.
+  for(const part of['a','b'])try{const j=await(await fetch(`spin-${c}-${part}.json`)).json();await Promise.all(Object.entries(j).map(async([i,d])=>{const m=new Image;m.src='data:image/webp;base64,'+d;await m.decode();im[i]=m;if(c===col&&(i==0||part==='b'))draw()}));if(c===col)draw()}catch(e){if(part==='a')sets[c]=null;break}};
+ const draw=()=>{const im=sets[col];if(!im)return;const p=((Math.round(pos)%N)+N)%N;for(let d=0;d<=N/2;d++)for(const i of[(p+d)%N,(p-d+N)%N])if(im[i]){const k=col+i;if(k!==drawn){g.drawImage(im[i],0,0,cv.width,cv.height);drawn=k}return}};
+ const tick=t=>{const dt=Math.min(40,t-lastT||16);lastT=t;if(goal!==null){pos+=(goal-pos)*(1-Math.exp(-dt/230));if(Math.abs(goal-pos)<.2){pos=goal;goal=null}}else if(!down){pos+=vel*dt;vel*=Math.exp(-dt/260);if(Math.abs(vel)<.002)vel=0}draw();raf=goal!==null||vel||down?requestAnimationFrame(tick):0};
+ const run=()=>{if(!raf){lastT=0;raf=requestAnimationFrame(tick)}};
+ const per=()=>box.clientWidth/30;
+ box.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;down=true;live=e.pointerType==='mouse';x0=e.clientX;y0=e.timeStamp;goal=null;vel=0;if(live)box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(!live){if(Math.abs(d)<5)return;live=true;box.setPointerCapture(e.pointerId)}const q=-d/per()*DIR;pos+=q;vel=vel*.6+.4*q/Math.max(8,e.timeStamp-y0);x0=e.clientX;y0=e.timeStamp;run()});
+ const up=()=>{if(!down)return;down=false;if(performance.now()-y0>90)vel=0;run()};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ box.onkeydown=e=>{const t=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!t)return;e.preventDefault();goal=(goal??Math.round(pos))+3*t;vel=0;calm?(pos=goal,goal=null,draw()):run()};
+ return{paint(c){if(c!==col){col=c;load(c);draw()}},intro(){if(calm||pos||down)return;pos=-14;goal=0;draw();run()}}})();
+window.opened.then(()=>{if(scrollY<200)car.intro()});
+function show(){car.paint(P.find(p=>p[1]===paint)[2]);
  document.querySelectorAll('#paint button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===paint));
- document.querySelectorAll('.bay .go').forEach(b=>{const h=on.includes(b.dataset.k);b.setAttribute('aria-pressed',h);b.textContent=h?'Added to your estimate ✓':'Add to my estimate'});
- const s=S.find(s=>s[0]===last);
- $('#say p').textContent=s&&on.includes(last)?s[2]:on.length?on.length+(on.length>1?' services':' service')+' on the car. Tap to add or remove.':'Stock car. Tap a service to begin.';
- $('#mine').innerHTML=on.length?on.map(k=>`<li>${S.find(s=>s[0]===k)[1].replace('&','&amp;')}<button type="button" data-k="${k}">Remove</button></li>`).join(''):'<li>No services picked yet</li>';
- $('#out').hidden=$('#copy').hidden=true;
-}
-const flip=k=>{const add=!on.includes(k);on=add?[...on,k]:on.filter(x=>x!==k);show(add?k:'')};
-$('#dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='reset'){on=[];show()}else flip(b.dataset.k)};
+ document.querySelectorAll('.add').forEach(b=>{const h=on.includes(b.dataset.k);b.setAttribute('aria-pressed',h);b.textContent=h?'Added':'Add';b.setAttribute('aria-label',(h?'Remove ':'Add ')+b.dataset.t)});
+ document.querySelectorAll('#mine button').forEach(b=>b.setAttribute('aria-pressed',on.includes(b.dataset.k)));
+ document.querySelectorAll('nav .go,#bar .n').forEach(a=>a.textContent=on.length?`Estimate (${on.length})`:'Estimate');
+ $('#out').hidden=$('#copy').hidden=true}
+const flip=k=>{on=on.includes(k)?on.filter(x=>x!==k):[...on,k];show()};
 $('#mine').onclick=e=>{const b=e.target.closest('button');if(b)flip(b.dataset.k)};
 $('#paint').onclick=e=>{const b=e.target.closest('button');if(b){paint=b.dataset.c;show()}};
-$('#sets').onclick=e=>{const b=e.target.closest('button');if(b){const x=B[b.dataset.b];on=[...x[2]];paint=x[3];show('hero');$('#top').scrollIntoView()}};
-const F=['name','tel','car','date','msg'];
+const F=['name','tel','car'];
 $('#f').onsubmit=e=>{e.preventDefault();const v=i=>$('#'+i).value.trim();
- $('#out').textContent=['Estimate request','Name: '+v('name'),'Mobile: '+v('tel'),'Car: '+v('car'),'Services: '+(on.map(k=>S.find(s=>s[0]===k)[1]).join(', ')||'Please advise'),v('date')&&'Preferred date: '+v('date'),v('msg')&&'Notes: '+v('msg')].filter(Boolean).join('\n');
+ $('#out').textContent=['Estimate request','Name: '+v('name'),'Mobile: '+v('tel'),'Car: '+v('car'),'Services: '+(on.map(k=>S.find(s=>s[0]===k)[1]).join(', ')||'Please advise')].filter(Boolean).join('\n');
  $('#out').hidden=$('#copy').hidden=false;$('#copy').textContent='Copy request'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').textContent);$('#copy').textContent='Copied'}catch{$('#copy').textContent='Select the text above to copy it'}};
 // Scroll reveals: text and cards ease in once. Anything already on screen is left alone.
 if(!still&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in-view');e.target.classList.remove('wait','l','rr');e.target.addEventListener('transitionend',()=>{e.target.classList.remove('in-view');e.target.style.removeProperty('--d')},{once:true})}),{rootMargin:'0px 0px -9% 0px'});
  const add=(q,step=0,cls='')=>document.querySelectorAll(q).forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)return;const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i*step,.45)+'s');el.classList.add('wait');if(cls)el.classList.add(cls);io.observe(el)});
- const wide=innerWidth>860;
- add('#find h2,#services h2,#shop h2,#builds h2,#visit h2,#estimate h2');
- add('.bay:not(.r) .say>*',.07,wide?'l':'');add('.bay.r .say>*',.07,wide?'rr':'');
- add('#shop figure,#sets article,#visit li',wide?.12:0);add('#f>label,#f>button.go:not([hidden])',.05)}
+ add('#shop h2,#estimate h2,#find h2,#shop .row',.08);add('#mine');add('#faq .in')}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({on,paint,f:F.map(i=>$('#'+i).value)}));
-const start=d=>{if(Array.isArray(d?.on)){on=d.on.filter(k=>S.some(s=>s[0]===k));paint=d.paint||paint;d.f?.forEach((x,i)=>$('#'+F[i]).value=x)}show()};
-const TAGS=[['Oil and filters',-.62,.8,1.15],['Battery',.6,.98,1.0],['Brakes',-1.04,.3,1.5],['Tires',-1.02,.36,-1.5]];
-async function boot(){try{
- const {showroom}=await import('./showroom.js'),size=7324399,bar=$('#load b');
- const c=await showroom($('#stage'),{onProgress:n=>bar.style.width=Math.min(100,n/size*100)+'%'});
- $('#stage').insertAdjacentHTML('beforeend',TAGS.map(t=>`<div class="tag"><span>${t[0]}</span></div>`).join(''));
- const el=[...document.querySelectorAll('.tag')];
- c.onFrame(p=>{if(!on.includes('pms'))return;const b=$('#stage');el.forEach((e,i)=>{const[x,y]=p(TAGS[i][1]*c.front,TAGS[i][2],TAGS[i][3]*c.front);e.style.transform=`translate(${x*b.clientWidth}px,${y*b.clientHeight}px)`})});
- if(still||hot?.data)c.set(on,paint,'hero',true);else{c.set([],paint,'sus',true);moved=false;window.opened.then(()=>setTimeout(()=>{if(!moved)c.set(on,paint,'hero')},450))}car3=c;$('#stage').classList.toggle('tags',on.includes('pms'));$('#stage').classList.add('live');
- $('#turn').onclick=e=>{const b=e.target.closest('button');if(b)c.turn(b.nextElementSibling?-.7:.7)};
-}catch(e){console.error(e);$('#load').textContent='The 3D view could not load here. You can still pick services below.'}}
+const start=d=>{if(Array.isArray(d?.on)){on=d.on.filter(k=>S.some(s=>s[0]===k));paint=d.paint||paint;d.f?.slice(0,3).forEach((x,i)=>$('#'+F[i]).value=x)}show()};
+// Open or closed right now, in Manila time, from the shop's regular hours.
+{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date).map(x=>[x.type,x.value])),h=+p.hour,d=p.weekday,o=$('#open');
+ const yes=d!=='Sun'&&h>=9&&h<18;o.classList.toggle('yes',yes);o.textContent=yes?'Open now, until 6:00 PM':d!=='Sun'&&h<9?'Opens today at 9:00 AM':d==='Sat'?'Closed now. Opens Mon, 9:00 AM':d==='Sun'?'Closed today. Opens Mon, 9:00 AM':'Closed now. Opens 9:00 AM'}
+const navEl=$('nav'),bar=$('#bar');let inForm=false;const onScroll=()=>{navEl.classList.toggle('solid',scrollY>40);bar.classList.toggle('up',!inForm)};addEventListener('scroll',onScroll,{passive:true});onScroll();
+new IntersectionObserver(e=>{inForm=e[e.length-1].isIntersecting;onScroll()},{rootMargin:'-25% 0px -25% 0px'}).observe($('#estimate'));
 // The live Google map loads only on the real site and only when someone scrolls near it. Framed previews keep the link card.
-if(self===top)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();$('#map').insertAdjacentHTML('beforeend','<iframe title="Map to Elite Autocenter" src="https://www.google.com/maps?cid=1706103599498905550&hl=en&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')},{rootMargin:'500px'}).observe($('#map'));
-show();moved=false;boot();hot?.ready?hot.ready(start):start(hot?.data);
+if(self===top)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();$('#map').insertAdjacentHTML('beforeend','<iframe title="Map to Elite Autocenter" loading="lazy" src="https://www.google.com/maps?cid=1706103599498905550&hl=en&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')},{rootMargin:'500px'}).observe($('#map'));
+show();hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
 </body>
