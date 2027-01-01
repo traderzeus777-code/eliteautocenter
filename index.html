@@ -98,7 +98,7 @@ nav .go{min-height:44px;padding:0 20px}
 @media(max-width:560px){nav .go{display:none}#util .addr{display:none}#util{font-size:12px;padding:8px var(--pad)}#util .note2{display:none}}
 </style>
 <div id="util"><span><span id="open">Monday to Saturday, 9:00 AM to 6:00 PM</span><span class="addr"> &nbsp;·&nbsp; Km 73 West Service Road, Pasay</span></span><span><a href="tel:+639317777771">0931 777 7771</a> <span class="note2">&nbsp;·&nbsp; Design concept, not the official site</span></span></div>
-<nav aria-label="Main"><div class="links cap"><a href="#services">Services</a><a href="#inside">The shop</a><a href="#process">How it works</a><a href="#find">Visit</a></div>
+<nav aria-label="Main"><div class="links cap"><a href="#services">Services</a><a href="#originals">Originals</a><a href="#inside">The shop</a><a href="#process">How it works</a><a href="#find">Visit</a></div>
 <a class="mark" href="#top" aria-label="Elite Autocenter, home"><img src="logo.png" alt="" width="62" height="45"></a>
 <div class="r"><a class="tel" href="tel:+639317777771">0931 777 7771</a><a class="go" href="#estimate">Estimate</a></div></nav>
 
@@ -252,6 +252,70 @@ h1 em{color:var(--gold2)}
  #list button.n{width:100%;justify-content:center;font-size:36px;line-height:1.4}#list button.n small{display:none}#list .on button.n{transform:none}#list .more{padding-left:0}#list .more>div{justify-content:center;flex-wrap:wrap;gap:4px 18px}}
 </style>
 <section id="services" aria-label="Services"><div class="pin"><span class="head cap">Services, in 3D</span><span class="count" aria-hidden="true"><b id="num">01</b><span> / 10</span></span><div id="film" aria-hidden="true"></div><div id="list"><ol></ol></div></div></section>
+
+<style>
+#originals{background:#fff;color:#141518;padding:clamp(88px,11vw,150px) var(--pad);position:relative;z-index:1}
+#originals .oh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 48px;margin-bottom:clamp(36px,5vw,64px)}
+#originals .oh .cap{display:block;color:#8a8f96;margin-bottom:18px}
+#originals h2{font:400 clamp(44px,6.2vw,96px)/.95 var(--serif);color:#111;letter-spacing:-.01em}
+#originals h2 em{color:#8d939b}
+#originals .oh p{color:#5d6168;max-width:440px}
+#originals .oh p small{display:block;margin-top:12px;color:#9a9ea4;font-size:13px}
+.ogroup{margin-top:clamp(40px,5vw,72px)}
+.ogroup h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid #e6e6e3;padding-bottom:14px;margin-bottom:24px;font:400 clamp(28px,2.6vw,40px)/1 var(--serif);color:#111}
+.ogroup h3 span{font:600 11px Archivo,sans-serif;font-stretch:125%;letter-spacing:.2em;text-transform:uppercase;color:#8a8f96}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.oc{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ebebe8;border-radius:14px;padding:0 0 18px;overflow:hidden;color:inherit;transition:border-color .25s,box-shadow .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.oc:hover{border-color:#d8d8d4;box-shadow:0 24px 50px -28px rgba(20,22,26,.35);transform:translateY(-3px)}
+.oc .im{position:relative;aspect-ratio:4/3;background:#fff}
+.oc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s}
+.oc .im img+img{opacity:0}
+.oc:hover .im img+img{opacity:1}
+.oc b{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 20px;font:400 26px/1.1 var(--serif);color:#111}
+.oc b i{font:600 10px Archivo,sans-serif;font-stretch:125%;letter-spacing:.18em;font-style:normal;color:#9a9ea4;white-space:nowrap}
+.oc span{display:block;padding:6px 20px 0;font-size:14px;color:#6b6f76}
+@media(max-width:900px){.oc b i{display:none}.ogrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.oc b{font-size:21px;padding:0 14px}.oc span{font-size:12.5px;padding:4px 14px 0}.oc{padding-bottom:14px;border-radius:12px}}
+#olb{border:0;padding:0;margin:auto;width:min(1120px,100vw);max-width:100vw;max-height:100svh;background:#fff;color:#141518;border-radius:18px;overflow:auto}
+#olb::backdrop{background:#0b0d10d9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#olb .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+#olb .pic{padding:20px;border-right:1px solid #eee}
+#olb .pic>img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+#olb .th{display:flex;gap:10px;margin-top:10px}
+#olb .th button{width:110px;aspect-ratio:4/3;border:1px solid #e6e6e3;border-radius:10px;background:#fff;padding:0;overflow:hidden}
+#olb .th button[aria-pressed=true]{border-color:#111}
+#olb .th img{width:100%;height:100%;object-fit:contain}
+#olb .txt{padding:36px 32px;display:flex;flex-direction:column}
+#olb .txt .cap{color:#8a8f96}
+#olb h3{font:400 clamp(38px,4vw,54px)/1 var(--serif);margin:14px 0 0;color:#111}
+#olb .d{color:#4e5258;margin-top:18px}
+#olb .s{color:#8a8f96;font-size:14px;margin-top:12px}
+#olb .acts{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+#olb .x{position:absolute;right:14px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid #e6e6e3;background:#fff;font-size:20px;color:#111}
+#olb .go.ghost{color:#111;border-color:#cfd2d6;background:#fff}
+@media(max-width:800px){#olb{border-radius:0;height:100svh}#olb .wrap{grid-template-columns:1fr}#olb .pic{border-right:0;border-bottom:1px solid #eee;padding:56px 14px 14px}#olb .txt{padding:22px 20px 32px}}
+</style>
+<section id="originals" aria-labelledby="oh2"><div class="in">
+<div class="oh"><div><span class="cap">Elite Originals</span><h2 id="oh2">Designed here.<br><em>Made to order.</em></h2></div>
+<p>Concept wheels and parts drawn for Elite's customers. Every piece is shaped so a 5-axis CNC can cut it, with no inside corner tighter than 3 mm. Tap any piece to see it closer.<small>Concept designs and renders by Piolo John Pascual.</small></p></div>
+<div class="ogroup"><h3>Wheels <span>21 × 8.0J forged monoblock · 9 designs</span></h3><div class="ogrid" id="ow"></div></div>
+<div class="ogroup"><h3>Parts <span>Body, brakes &amp; cockpit · 12 pieces</span></h3><div class="ogrid" id="op"></div></div>
+</div></section>
+<dialog id="olb" aria-label="Part viewer"></dialog>
+<script>
+{const W=[["shard","Shard","I","Seven blades break out from the centre like cut crystal, each trailed by a thin gold sliver and held by an orbit ring.","Machined faces · diamond-cut edges · gold accents"],["lattice","Lattice","I","A hexagonal web of ridged beams, like a carbon weave cut from solid metal, wrapped by a copper inner ring.","Machined hex web · ridged beams · copper ring"],["vortex","Vortex","I","Fourteen swept blades spiral out from the hub, every other one in red, so the wheel looks like it is turning even when parked.","Machined blades · red accent blades · diamond-cut edges"],["origami","Origami","I","Five spokes folded into sharp pleats like creased paper, joined by a pleated ring. Light breaks across every fold.","Pearl pleated spokes · machined folds · gold ring"],["arc","Arc","I","Three crescent blades, each with a folded spine, sweep around the hub with bronze slivers tucked between them.","Machined crescent blades · folded spines · bronze accents"],["sigil","Sigil","II","Five winged thorns, each splitting into barbed wings and inward hooks like a tribal sigil, with a gold inlay down every spoke.","Satin silver faces · black walls · gold inlays"],["tiger","Tiger","II","Six lightning-bolt spokes with sharp chevron blades breaking off every corner, drawn from a zigzag stripe pattern.","Steel-blue satin spokes · chevron blades · machined walls"],["amor","Amor","II","Four broad tribal wings, each pierced by a heart and edged in rose gold, with thorns hanging from the rim between them.","Pearl wings · heart cut-outs · rose-gold inlays"],["thorn","Thorn","II","Eight flame-shaped thorns sweep out from the hub, each carrying three barbs on its trailing edge.","Titanium satin faces · machined walls · black leading-edge inlays"]];
+const P=[["caliper","Monoblock calipers","I","Six-piston calipers shaped like the Shard blades, with machined chamfers, a gold inlay bar and gold script.","Billet body · machined chamfers · gold script"],["scaliper","Sigil calipers","II","The monoblock calipers in gloss black, with a raised gold winged-heart sigil machined onto each face.","Gloss black · raised gold relief"],["mirror","Shard mirrors","I","Faceted mirror pods that carry the Shard wheel's cut-crystal shape up to the doors, with a gold inlay strip.","Machined billet housing · gold inlay · stock mirror glass"],["exhaust","Heptagon exhaust tips","I","Seven-sided tips that echo the seven-blade wheels. Heat-tinted titanium inside, gold-rimmed outer edge.","Titanium inner · satin outer shell · gold rims"],["canard","Blade canards","I","Knife-edged front canards, two per side, with a gold leading edge that lines up with the wheel accents below.","Machined aluminium · gold leading edge · bolt-on"],["tcanard","Thorn canards","II","A barbed take on the blade canards: each 6 mm blade sweeps back to a point, with hooked barbs and a gold leading edge.","6 mm blade · barbed tips · gold leading edge"],["splitter","Front splitter","I","A full-width lip that follows the curve of the bumper, with a machined front edge, a gold lower chamfer and end fences.","Satin finish · machined edge · gold chamfer"],["skirt","Side-skirt blades","I","Tapered blades that run under the doors and finish in a gold-edged fin just ahead of the rear wheel.","Tapered blade · machined edge · gold-edged fin"],["diffuser","Diffuser fins","I","Four strakes that follow the curve of the underbody out the back, each capped with a gold trailing edge.","Four strakes · gold trailing edges"],["steering","Shard steering wheel","I","A flat-bottom alcantara rim with a gold 12 o'clock marker, three faceted spokes, a heptagon hub and gold shift paddles.","Alcantara rim · faceted spokes · gold paddles"],["endplate","Sigil wing endplates","II","Tribal wing silhouettes bolted outboard of the factory endplates, with thorn and heart windows cut through 9 mm billet.","9 mm billet · through-cut windows · gold inlays"],["louvre","Chevron hood louvres","II","Thirteen chevron fins following the curve of the hood, with tapered tips and gold inlays.","Thirteen fins · tapered tips · gold inlays"]];
+const card=(x,k)=>`<button type="button" class="oc" data-k="${k}" data-i="${x[0]}"><div class="im"><img src="o-${x[0]}-1.jpg" alt="${x[1]}, studio render on white" loading="lazy" width="1200" height="900"><img src="o-${x[0]}-2.jpg" alt="" loading="lazy" width="1200" height="900"></div><b>${x[1]}<i>Collection ${x[2]}</i></b><span>${x[4]}</span></button>`;
+document.getElementById('ow').innerHTML=W.map(x=>card(x,'w')).join('');document.getElementById('op').innerHTML=P.map(x=>card(x,'p')).join('');
+const lb=document.getElementById('olb');let cur=null,v=1;
+function draw(){const x=cur[1],k=cur[0];lb.innerHTML=`<button class="x" data-a="x" aria-label="Close">×</button><div class="wrap"><div class="pic"><img src="o-${x[0]}-${v}.jpg" alt="${x[1]}, view ${v}"><div class="th" role="group" aria-label="Views">${[1,2].map(n=>`<button data-v="${n}" aria-pressed="${n==v}" aria-label="View ${n}"><img src="o-${x[0]}-${n}.jpg" alt=""></button>`).join('')}</div></div><div class="txt"><span class="cap">${k=='w'?'Wheel · 21 × 8.0J forged':'Custom part'} · Collection ${x[2]}</span><h3>${x[1]}</h3><p class="d">${x[3]}</p><p class="s">${x[4]}</p><div class="acts"><a class="go" href="#estimate" data-a="q">Ask for a quote</a><button class="go ghost" data-a="n">Next →</button></div></div></div>`}
+const all=[...W.map(x=>['w',x]),...P.map(x=>['p',x])];
+document.getElementById('originals').addEventListener('click',e=>{const b=e.target.closest('.oc');if(!b)return;cur=all.find(a=>a[1][0]===b.dataset.i);v=1;draw();lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target===lb){lb.close();return}const b=e.target.closest('[data-a],[data-v]');if(!b)return;
+ if(b.dataset.v){v=+b.dataset.v;draw();return}
+ if(b.dataset.a==='x'){lb.close();return}
+ if(b.dataset.a==='n'){const i=all.indexOf(cur);cur=all[(i+1)%all.length];v=1;draw();return}
+ if(b.dataset.a==='q'){lb.close();const c=[...document.querySelectorAll('#mine button')].find(q=>/custom/i.test(q.textContent));if(c&&c.getAttribute('aria-pressed')!=='true')c.click()}});}
+</script>
 
 <style>
 #process{border-top:1px solid var(--line);background:var(--bg)}
