@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#070707">
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:title" content="Elite Autocenter concept">
-<meta property="og:description" content="Your car, perfected. Premium auto center in Pasay.">
+<meta property="og:description" content="Serious care for serious cars. Premium auto center in Pasay.">
 <meta property="og:image" content="photo-showroom.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="image" href="intro-gold.webp"><link rel="preload" as="image" href="intro-silver.webp"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,30 +95,28 @@ nav .r{justify-self:end;display:flex;align-items:center;gap:18px}
 nav .r .tel{text-decoration:none;color:#cfccc5;font-size:15px}nav .r .tel:hover{color:var(--gold)}
 nav .go{min-height:44px;padding:0 20px}
 @media(max-width:900px){nav{grid-template-columns:auto 1fr}nav .links{display:none}nav .mark{justify-self:start}nav .r .tel{display:none}}
-@media(max-width:560px){nav .go{display:none}#util .addr{display:none}}
+@media(max-width:560px){nav .go{display:none}#util .addr{display:none}#util{font-size:12px;padding:8px var(--pad)}#util .note2{display:none}}
 </style>
-<div id="util"><span><span id="open">Monday to Saturday, 9:00 AM to 6:00 PM</span> &nbsp;·&nbsp; <span class="addr">Km 73 West Service Road, Pasay</span></span><span><a href="tel:+639317777771">0931 777 7771</a> &nbsp;·&nbsp; Design concept, not the official site</span></div>
+<div id="util"><span><span id="open">Monday to Saturday, 9:00 AM to 6:00 PM</span><span class="addr"> &nbsp;·&nbsp; Km 73 West Service Road, Pasay</span></span><span><a href="tel:+639317777771">0931 777 7771</a> <span class="note2">&nbsp;·&nbsp; Design concept, not the official site</span></span></div>
 <nav aria-label="Main"><div class="links cap"><a href="#services">Services</a><a href="#inside">The shop</a><a href="#process">How it works</a><a href="#find">Visit</a></div>
 <a class="mark" href="#top" aria-label="Elite Autocenter, home"><img src="logo.png" alt="" width="62" height="45"></a>
 <div class="r"><a class="tel" href="tel:+639317777771">0931 777 7771</a><a class="go" href="#estimate">Estimate</a></div></nav>
 
 <style>
 #top{position:relative;height:calc(100svh - 38px);min-height:640px;overflow:hidden;background:#000}
-#stage{position:absolute;inset:0;background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#stage:active{cursor:grabbing}
-#stage canvas{position:absolute;left:12%;top:4%;width:88%;height:86%;object-fit:cover;object-position:50% 60%;display:block;background:url(spin-first.webp) 50% 60%/cover}
-#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 6%,#000c 24%,transparent 52%),linear-gradient(#000b,transparent 20%),linear-gradient(0deg,#000 10%,#000a 22%,transparent 40%)}
-.lead{position:absolute;z-index:3;left:var(--pad);top:clamp(130px,19vh,200px);max-width:560px;pointer-events:none}
+.bg{position:absolute;inset:0;overflow:hidden}
+.bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform-origin:70% 40%;animation:slow 24s ease-out both}
+@keyframes slow{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000e 0%,#000b 30%,#0006 58%,#0002 100%),linear-gradient(#000c,transparent 24%),linear-gradient(0deg,#000 4%,#000a 20%,transparent 46%)}
+.lead{position:absolute;z-index:3;left:var(--pad);top:clamp(130px,19vh,200px);max-width:600px}
 .lead .tag{display:inline-block;background:var(--gold);color:var(--dark);padding:7px 11px 6px;margin-bottom:24px}
-h1{font:400 clamp(56px,7.4vw,118px)/.92 var(--serif);letter-spacing:-.015em}
+h1{font:400 clamp(56px,7.2vw,116px)/.92 var(--serif);letter-spacing:-.015em}
 h1 em{color:var(--gold2)}
-.lead p{margin-top:22px;font-size:clamp(17px,1.4vw,20px);color:#d5d2cb;max-width:440px}
-.lead .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;pointer-events:auto}
-.try{position:absolute;z-index:3;right:var(--pad);bottom:clamp(118px,15vh,150px);display:flex;align-items:center;gap:16px;pointer-events:none}
-.try .cap{color:var(--mute)}
-#paint{display:flex;border:0;padding:0;margin:0;pointer-events:auto}#paint legend{position:absolute;clip-path:inset(50%)}#paint button{width:44px;height:44px;border:0;background:none;padding:11px}
-#paint i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff80;transition:transform .25s}#paint [aria-pressed=true] i{transform:scale(1.25);box-shadow:0 0 0 2px #000,0 0 0 3.5px #fff}
-.drag{position:absolute;z-index:3;left:50%;bottom:clamp(120px,15vh,152px);transform:translateX(-50%);color:var(--mute);pointer-events:none;display:flex;align-items:center;gap:12px}
-.drag::before,.drag::after{content:'';width:36px;height:1px;background:currentColor}
+.lead p{margin-top:22px;font-size:clamp(17px,1.4vw,20px);color:#e0ddd6;max-width:460px}
+.lead .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stamp{position:absolute;z-index:3;right:var(--pad);bottom:clamp(118px,15vh,150px);display:flex;align-items:center;gap:14px;padding:12px 18px;border:1px solid #ffffff33;border-radius:99px;background:#0009;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;color:#e0ddd6;text-decoration:none}
+.stamp b{font:400 26px/1 var(--serif);color:var(--ink)}.stamp i{color:var(--gold);font-style:normal;letter-spacing:.1em}
+.stamp:hover{border-color:var(--gold)}
 #pillars{position:absolute;z-index:4;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#000000b8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #pillars button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px var(--pad) 24px calc(var(--pad)*.6);border:0;border-left:1px solid var(--line);background:none;text-align:left;transition:background .25s}
 #pillars button:first-child{border-left:0;padding-left:var(--pad)}
@@ -127,24 +125,50 @@ h1 em{color:var(--gold2)}
 #pillars span{font-size:14px;color:var(--mute)}
 #pillars button:hover b{color:var(--gold)}
 .hello .lead h1{animation:up .8s 3.95s cubic-bezier(.2,.8,.2,1) both}.hello .lead p,.hello .lead .acts{animation:up .8s 4.1s cubic-bezier(.2,.8,.2,1) both}.hello.done .lead *{animation:none}
+#studio{position:relative;height:min(92svh,900px);min-height:600px;overflow:hidden;background:#000;border-top:1px solid var(--line)}
+#stage{position:absolute;inset:0;background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;left:12%;top:2%;width:88%;height:96%;object-fit:cover;object-position:50% 60%;display:block;background:url(spin-first.webp) 50% 60%/cover}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 6%,#000c 26%,transparent 52%),linear-gradient(#000,transparent 18%),linear-gradient(0deg,#000 4%,transparent 26%)}
+#studio .txt{position:absolute;z-index:3;left:var(--pad);top:50%;transform:translateY(-55%);max-width:440px;pointer-events:none}
+#studio .txt .cap{color:var(--gold)}
+#studio h2{font:400 clamp(44px,5vw,80px)/.95 var(--serif);margin-top:18px}
+#studio h2 em{color:var(--gold2)}
+#studio .txt p{color:#cfccc5;margin-top:18px}
+.try{position:absolute;z-index:3;left:var(--pad);bottom:clamp(40px,8vh,80px);display:flex;align-items:center;gap:16px;pointer-events:none}
+.try .cap{color:var(--mute)}
+#paint{display:flex;border:0;padding:0;margin:0;pointer-events:auto}#paint legend{position:absolute;clip-path:inset(50%)}#paint button{width:44px;height:44px;border:0;background:none;padding:11px}
+#paint i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff80;transition:transform .25s}#paint [aria-pressed=true] i{transform:scale(1.25);box-shadow:0 0 0 2px #000,0 0 0 3.5px #fff}
+.drag{position:absolute;z-index:3;left:62%;bottom:clamp(44px,8vh,84px);transform:translateX(-50%);color:var(--mute);pointer-events:none;display:flex;align-items:center;gap:12px}
+.drag::before,.drag::after{content:'';width:36px;height:1px;background:currentColor}
 @media(max-width:900px){
- #top{height:auto;min-height:0;display:flex;flex-direction:column}
- #stage{position:relative;inset:auto;height:56svh;min-height:340px;order:2}
- #stage canvas{left:0;top:0;width:100%;height:100%;object-position:61% 50%;background-position:61% 50%}
- #stage::after{background:linear-gradient(#000,transparent 22%),linear-gradient(0deg,#000,transparent 24%)}
- .lead{position:relative;left:auto;top:auto;order:1;padding:120px var(--pad) 0}
- h1{font-size:clamp(50px,13vw,72px)}
- .try{position:relative;right:auto;bottom:auto;order:3;justify-content:center;padding:0 var(--pad) 18px;margin-top:-30px}
- .drag{display:none}
- #pillars{position:relative;order:4;grid-template-columns:1fr 1fr}
- #pillars button,#pillars button:first-child{padding:18px var(--pad)}#pillars button:nth-child(3){border-left:0}#pillars button:nth-child(n+3){border-top:1px solid var(--line)}}
+ #top{height:calc(100svh - 34px);min-height:620px;max-height:980px}
+ .bg img{object-position:68% 50%}
+ .bg::after{background:linear-gradient(#000e 0%,#000b 28%,#000a 56%,#000d 72%,#000 86%)}
+ .lead{left:var(--pad);right:var(--pad);top:104px;bottom:92px;max-width:none}
+ .lead .tag{padding:6px 9px 5px;margin-bottom:18px;font-size:10px;letter-spacing:.2em}
+ h1{font-size:clamp(52px,14.5vw,72px)}
+ .lead p{font-size:16px;margin-top:14px;max-width:340px;text-shadow:0 1px 12px #000}
+ .lead .acts{position:absolute;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+ .lead .acts .go{min-height:50px;padding:0 12px;font-size:11px;letter-spacing:.14em}
+ .stamp{right:auto;left:var(--pad);bottom:calc(92px + 66px);padding:9px 14px;font-size:13px}.stamp b{font-size:22px}
+ #pillars{display:flex;overflow-x:auto;scrollbar-width:none;background:#000}
+ #pillars::-webkit-scrollbar{display:none}
+ #pillars button,#pillars button:first-child{flex:0 0 auto;padding:14px 18px 14px var(--pad);gap:2px}
+ #pillars b{font-size:11px}#pillars span{font-size:12px}
+ #studio{height:auto;min-height:0;padding:72px 0 28px}
+ #studio .txt{position:relative;left:auto;top:auto;transform:none;padding:0 var(--pad);max-width:none}
+ #studio h2{font-size:clamp(40px,11vw,56px)}
+ #stage{position:relative;inset:auto;height:auto;aspect-ratio:4/3;margin-top:10px;overflow:hidden}
+ #stage canvas{left:-24%;width:148%;height:100%;top:0}
+ #stage::after{background:linear-gradient(#000,transparent 18%),linear-gradient(0deg,#000,transparent 20%)}
+ .try{position:relative;left:auto;bottom:auto;justify-content:center;margin-top:4px}.try .cap{display:none}
+ .drag{display:none}}
 </style>
 <header id="top">
-<div id="stage" tabindex="0" role="group" aria-label="Sports car in the Elite garage. Drag, or use the left and right arrow keys, to turn it."><canvas width="1280" height="720" aria-hidden="true"></canvas></div>
-<div class="lead"><span class="tag cap">Premium auto center · Pasay</span><h1>Your car,<br><em>perfected.</em></h1><p>Maintenance, paint protection, tint, wheels, carbon and performance, done under one roof by people who love cars.</p>
+<div class="bg"><img src="photo-floor.jpg" alt="" fetchpriority="high" width="1210" height="906"></div>
+<div class="lead"><span class="tag cap">Premium auto center · Pasay</span><h1>Serious care<br>for <em>serious cars.</em></h1><p>Maintenance, paint protection, tint, wheels, carbon and performance, all under one roof in Pasay.</p>
 <div class="acts"><a class="go" href="#estimate">Get an estimate</a><a class="go ghost" href="#services">See services</a></div></div>
-<div class="drag cap" aria-hidden="true">Drag to turn</div>
-<div class="try"><span class="cap">Try a colour</span><fieldset id="paint"><legend>Paint colour</legend></fieldset></div>
+<a class="stamp" href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener"><b>5.0</b><i>★★★★★</i><span>on Google</span></a>
 <div id="pillars" role="group" aria-label="Jump to a service">
 <button type="button" data-i="0"><b>Maintenance</b><span>PMS, checks, repairs</span></button>
 <button type="button" data-i="2"><b>Protection</b><span>PPF, tint, coating</span></button>
@@ -152,6 +176,12 @@ h1 em{color:var(--gold2)}
 <button type="button" data-i="8"><b>Performance</b><span>Power, suspension, wheels</span></button>
 </div>
 </header>
+<section id="studio" aria-label="3D colour studio">
+<div id="stage" tabindex="0" role="group" aria-label="Sports car in the Elite garage. Drag, or use the left and right arrow keys, to turn it."><canvas width="1280" height="720" aria-hidden="true"></canvas></div>
+<div class="txt"><span class="cap">3D studio</span><h2>Try a colour.<br><em>Drag to turn.</em></h2><p>See how a new paint or wrap could look before you book. Spin the car all the way round.</p></div>
+<div class="drag cap" aria-hidden="true">Drag to turn</div>
+<div class="try"><span class="cap">Paint</span><fieldset id="paint"><legend>Paint colour</legend></fieldset></div>
+</section>
 
 <style>
 #inside{background:var(--bg)}
@@ -317,7 +347,7 @@ footer{background:#000;color:var(--mute);font-size:13px;padding:30px var(--pad) 
 <div class="acts"><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Elite+Autocenter&amp;destination_place_id=ChIJZazjl9zPlzMRzsclNi9MrRc" target="_blank" rel="noopener">Directions</a><a class="go ghost" href="tel:+639317777771">Call the shop</a></div></div></div>
 <div id="map"><a href="https://www.google.com/maps?cid=1706103599498905550" target="_blank" rel="noopener" aria-label="Open Elite Autocenter in Google Maps"><img src="logo.png" alt="" width="150" height="110"></a></div></section>
 <div id="bar"><a href="tel:+639317777771">Call</a><a class="n" href="#estimate">Estimate</a></div>
-<footer><p><a href="tel:+639317777771">0931 777 7771</a> &nbsp; <a href="mailto:admin@elite-autocenter.com">admin@elite-autocenter.com</a></p><p>Mon to Sat, 9 to 6. Closed Sunday.</p><p>Shop photos from Elite Autocenter's Google listing. Car: 3D render adapted from “McLaren Senna Free” by Black Snow, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Logos, paint and parts changed. No carmaker is affiliated with this site.</p></footer>
+<footer><p><a href="tel:+639317777771">0931 777 7771</a> &nbsp; <a href="mailto:admin@elite-autocenter.com">admin@elite-autocenter.com</a></p><p>Mon to Sat, 9 to 6. Closed Sunday. Design concept, not the official Elite site.</p><p>Shop photos from Elite Autocenter's Google listing. Car: 3D render adapted from “McLaren Senna Free” by Black Snow, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Logos, paint and parts changed. No carmaker is affiliated with this site.</p></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -386,7 +416,7 @@ const start=d=>{if(Array.isArray(d?.on)){on=d.on.filter(k=>S.some(s=>s[0]===k));
 // Open or closed right now, in Manila time, from the shop's regular hours.
 {const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date).map(x=>[x.type,x.value])),h=+p.hour,d=p.weekday,o=$('#open');
  const yes=d!=='Sun'&&h>=9&&h<18;o.classList.toggle('yes',yes);o.textContent=yes?'Open now, until 6:00 PM':d!=='Sun'&&h<9?'Opens today at 9:00 AM':d==='Sat'?'Closed now. Opens Mon, 9:00 AM':d==='Sun'?'Closed today. Opens Mon, 9:00 AM':'Closed now. Opens 9:00 AM'}
-const navEl=$('nav'),bar=$('#bar');let inForm=false;const onScroll=()=>{navEl.classList.toggle('solid',scrollY>40);bar.classList.toggle('up',!inForm)};addEventListener('scroll',onScroll,{passive:true});onScroll();
+const navEl=$('nav'),bar=$('#bar');let inForm=false;const onScroll=()=>{navEl.classList.toggle('solid',scrollY>40);bar.classList.toggle('up',!inForm&&scrollY>innerHeight*.8)};addEventListener('scroll',onScroll,{passive:true});onScroll();
 new IntersectionObserver(e=>{inForm=e[e.length-1].isIntersecting;onScroll()},{rootMargin:'-25% 0px -25% 0px'}).observe($('#estimate'));
 // The live Google map loads only on the real site and only when someone scrolls near it. Framed previews keep the link card.
 if(self===top)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();$('#map').insertAdjacentHTML('beforeend','<iframe title="Map to Elite Autocenter" loading="lazy" src="https://www.google.com/maps?cid=1706103599498905550&hl=en&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>')},{rootMargin:'500px'}).observe($('#map'));
