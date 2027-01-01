@@ -5,7 +5,7 @@
 <title>Elite Autocenter concept</title>
 <meta name="description" content="Design concept for Elite Autocenter, a premium auto center in Pasay. Maintenance, paint protection, tint, coating, wheels, carbon fiber, performance and suspension.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#0b0d10">
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:title" content="Elite Autocenter concept">
 <meta property="og:description" content="Serious care for serious cars. Premium auto center in Pasay.">
@@ -42,7 +42,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-theme="chrome">
 <style>
 #intro{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;background:#131416;animation:lift 1.05s 3.45s cubic-bezier(.7,0,.2,1) forwards;box-shadow:0 30px 80px #000}
 #intro .slats{position:absolute;inset:0;background:linear-gradient(90deg,#000000b3,transparent 22% 78%,#000000b3),repeating-linear-gradient(#26282b 0 2px,#1d1f22 2px 20px,#141517 38px,#0a0b0c 42px 44px)}
@@ -423,5 +423,63 @@ if(self===top)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.
 show();hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
+<style id="finish">
+body[data-theme]{--grad:var(--gold);--tagbg:var(--gold);--tagink:var(--dark);--em:var(--gold2)}
+body[data-theme] .go:not(.ghost){background:var(--grad);border-color:transparent;color:var(--dark)}
+body[data-theme] .go.ghost{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+body[data-theme] .lead .tag{background:var(--tagbg);color:var(--tagink)}
+body[data-theme] h1 em,body[data-theme] .sh h2 em,body[data-theme] #studio h2 em,body[data-theme] .feat h3 em,body[data-theme] #find h2 em,body[data-theme] #end h2 em{color:var(--em);background:linear-gradient(120deg,var(--gold2),var(--gold) 60%,var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body[data-theme] #util,body[data-theme] footer{background:var(--bg)}
+body[data-theme] nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+body[data-theme] #pillars{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+body[data-theme] #find,body[data-theme] #faq,body[data-theme] #inside,body[data-theme] #process{background:var(--bg)}
+body[data-theme] #estimate{background:var(--bg2)}
+body[data-theme] input,body[data-theme] #out{background:color-mix(in srgb,var(--bg2) 70%,#fff 4%)}
+body[data-theme] #top::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--bg);opacity:.4;mix-blend-mode:color}
+body[data-theme="piano"] .go,body[data-theme="rosso"] .go,body[data-theme="pearl"] .go,body[data-theme="copper"] .go,body[data-theme="carbon"] .go,body[data-theme="green"] .go,body[data-theme="graphite"] .go,body[data-theme="chrome"] .go{position:relative;overflow:hidden}
+body[data-theme] .go:not(.ghost)::after{content:"";position:absolute;top:-30%;bottom:-30%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:sheen 4.8s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+body[data-theme="chrome"]{--bg:#0b0d10;--bg2:#12151a;--ink:#EEF1F4;--mute:#9aa3ad;--gold:#C9CFD6;--gold2:#ffffff;--dark:#0e1014;--line:#ffffff1a;
+ --chrome:linear-gradient(180deg,#ffffff 0%,#e3e7ec 18%,#a9b0b9 40%,#4d535b 50%,#8d949d 58%,#e6e9ed 78%,#b9bec5 100%);
+ --chromeH:linear-gradient(100deg,#8d949d 0%,#ffffff 22%,#c2c8cf 38%,#5b6169 50%,#d9dde2 64%,#ffffff 80%,#9aa1a9 100%);
+ --brushed:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px);
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --chromeT:linear-gradient(180deg,#ffffff 0%,#f1f3f6 30%,#b8bec6 48%,#8e959e 54%,#dfe3e8 70%,#ffffff 100%);
+ --chromeB:linear-gradient(180deg,#ffffff 0%,#eef1f4 22%,#c3c9d0 44%,#8b929b 52%,#b9bfc6 60%,#f1f3f6 82%,#d2d6db 100%);
+ --grad:var(--chromeB);--tagbg:var(--chrome);background:var(--bg)}
+body[data-theme="chrome"]::before{content:"";position:fixed;inset:0;z-index:39;pointer-events:none;background-image:var(--grain);mix-blend-mode:overlay;opacity:.9}
+body[data-theme="chrome"] .go:not(.ghost){background:var(--chromeB);font-weight:700;color:#0e1014;border:0;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.15),0 14px 28px -10px rgba(0,0,0,.9);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+body[data-theme="chrome"] .go.ghost{border:1px solid transparent;background:linear-gradient(#0d1014cc,#0d1014cc) padding-box,var(--chromeH) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 24px -12px #000}
+body[data-theme="chrome"] .go.ghost:hover{background:linear-gradient(#1a1e24,#1a1e24) padding-box,var(--chromeH) border-box;color:#fff}
+body[data-theme="chrome"] .lead .tag{background:var(--brushed),linear-gradient(180deg,#e9ecef,#aab1b9 55%,#cfd4da);color:#20242a;text-shadow:0 1px 0 rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.35),0 8px 18px -8px #000;border-radius:3px}
+body[data-theme="chrome"] h1 em,body[data-theme="chrome"] .sh h2 em,body[data-theme="chrome"] #studio h2 em,body[data-theme="chrome"] .feat h3 em,body[data-theme="chrome"] #find h2 em,body[data-theme="chrome"] .facts b,body[data-theme="chrome"] .pin .count b{background:var(--chromeT);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;text-shadow:none}
+body[data-theme="chrome"] h1,body[data-theme="chrome"] .sh h2,body[data-theme="chrome"] #find h2{text-shadow:0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.6)}
+body[data-theme="chrome"] .cap{color:inherit}
+body[data-theme="chrome"] .sh .cap,body[data-theme="chrome"] .state .cap,body[data-theme="chrome"] #studio .txt .cap,body[data-theme="chrome"] .steps em,body[data-theme="chrome"] #find .info .cap,body[data-theme="chrome"] .pin .head{background:var(--chromeH);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body[data-theme="chrome"] #util{background:var(--brushed),linear-gradient(180deg,#15181d,#0c0e11);border-color:#ffffff14}
+body[data-theme="chrome"] nav.solid{background:var(--brushed),linear-gradient(180deg,#171a1fea,#0d0f13e6);box-shadow:0 1px 0 rgba(255,255,255,.06),0 12px 30px -14px #000}
+body[data-theme="chrome"] #pillars{background:var(--brushed),linear-gradient(180deg,#1b1f25e6,#0c0e12f0);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);border-top:0}
+body[data-theme="chrome"] #pillars button{border-left-color:#ffffff12;box-shadow:inset 1px 0 0 rgba(0,0,0,.6)}
+body[data-theme="chrome"] .stamp{background:linear-gradient(180deg,#1a1e24d9,#0b0d10e6);border:1px solid transparent;background-clip:padding-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 30px -12px #000;outline:1px solid #ffffff22}
+body[data-theme="chrome"] .stamp i{color:#e9edf1;text-shadow:0 0 8px rgba(255,255,255,.35)}
+body[data-theme="chrome"] #inside,body[data-theme="chrome"] #process,body[data-theme="chrome"] #faq,body[data-theme="chrome"] #find{background:radial-gradient(120% 60% at 50% 0%,#1a1e24 0%,#0b0d10 60%)}
+body[data-theme="chrome"] .gal figure,body[data-theme="chrome"] .feat img,body[data-theme="chrome"] .step .im{box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 40px 70px -30px #000,0 0 0 1px #ffffff14;border-radius:10px}
+body[data-theme="chrome"] .gal figure{transform:translateZ(0)}
+body[data-theme="chrome"] .facts{border-top:0;gap:12px}
+body[data-theme="chrome"] .facts div{background:var(--brushed),linear-gradient(180deg,#1b1f25,#101317);border:0;border-radius:12px;padding:22px 20px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.6),0 20px 36px -18px #000}
+body[data-theme="chrome"] .steps{border-top:0;gap:14px}
+body[data-theme="chrome"] .steps div{background:linear-gradient(180deg,#181c21,#0f1216);border:0!important;border-radius:14px;padding:28px 24px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 44px -20px #000}
+body[data-theme="chrome"] #estimate{background:var(--brushed),radial-gradient(90% 70% at 30% 0%,#22272e 0%,#101317 55%,#0a0c0f 100%)}
+body[data-theme="chrome"] #estimate .in{background:linear-gradient(180deg,#171b20f2,#0d1013f2);padding:clamp(22px,3vw,44px);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.7),0 50px 90px -40px #000,0 0 0 1px #ffffff12}
+body[data-theme="chrome"] #mine button{background:linear-gradient(180deg,#20252c,#13161b);border:1px solid #ffffff1a;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 12px -8px #000}
+body[data-theme="chrome"] #mine [aria-pressed=true]{background:var(--chromeB);color:#0e1014;border-color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+body[data-theme="chrome"] input{background:#090b0e;border:1px solid #ffffff14;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.06)}
+body[data-theme="chrome"] #faq details{border-color:#ffffff14}
+body[data-theme="chrome"] #faq summary::after{background:var(--chromeH);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body[data-theme="chrome"] footer{background:var(--brushed),#080a0c}
+body[data-theme="chrome"] #top::before{background:#0b1a2a;opacity:.35;mix-blend-mode:color}
+body[data-theme="chrome"] .bg::after{background:linear-gradient(90deg,#05070aee 0%,#05070ab8 30%,#05070a55 60%,#05070a11 100%),linear-gradient(#05070acc,transparent 24%),linear-gradient(0deg,#05070a 4%,#05070aaa 20%,transparent 46%)}
+@media(max-width:900px){body[data-theme="chrome"] .bg::after{background:linear-gradient(#05070aee 0%,#05070abb 28%,#05070aaa 56%,#05070add 72%,#05070a 86%)}body[data-theme="chrome"] .facts div:nth-child(3){padding-left:20px!important}}
+</style>
 </body>
 </html>
